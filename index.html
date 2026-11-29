@@ -3385,3 +3385,38 @@ if(!document.getElementById('grandio-payslip-name-picker-style')){const s=docume
 @media(min-width:1450px){.payroll-design-a .payroll-a-tablewrap{margin-inline:-22px!important;padding-inline:22px!important}}
 @media(max-width:1150px){.payroll-design-a .payroll-table{width:1450px!important;min-width:1450px!important}.payroll-design-a .payroll-a-tablewrap{margin-inline:0!important}}
 </style>
+
+
+<style id="grandio-payroll-fixed-no-horizontal-move">
+/* Fixed payroll register: all columns stay inside the viewport; no horizontal drag. */
+.payroll-design-a .payroll-a-tablewrap{width:100%!important;max-width:100%!important;overflow-x:hidden!important;overflow-y:visible!important;margin-inline:0!important;padding:8px 4px 12px!important}
+.payroll-design-a .payroll-table{width:100%!important;min-width:0!important;max-width:100%!important;table-layout:fixed!important}
+.payroll-design-a .payroll-table th,.payroll-design-a .payroll-table td{white-space:normal!important;overflow:hidden!important;text-overflow:clip!important;overflow-wrap:anywhere!important;word-break:break-word!important;vertical-align:middle!important}
+.payroll-design-a .payroll-table thead th{font-size:10px!important;line-height:1.35!important;padding:10px 4px!important}
+.payroll-design-a .payroll-table tbody td{font-size:10px!important;line-height:1.4!important;padding:10px 4px!important}
+.payroll-design-a .payroll-table td:has(.payroll-actions){width:180px!important;min-width:180px!important}
+.payroll-design-a .payroll-table td:has(.payroll-employee){width:155px!important;min-width:155px!important}
+.payroll-design-a .payroll-table td:has(.payroll-entitlements){width:135px!important;min-width:135px!important}
+.payroll-design-a .payroll-table td:has(.payroll-net){width:92px!important;min-width:92px!important}
+.payroll-design-a .payroll-table .payroll-employee b{font-size:13px!important;line-height:1.35!important}
+.payroll-design-a .payroll-table .payroll-employee small{font-size:9px!important;line-height:1.3!important}
+.payroll-design-a .payroll-table .payroll-net{font-size:14px!important}
+.payroll-design-a .payroll-actions{width:100%!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(32px,auto)!important;gap:5px!important}
+.payroll-design-a .payroll-actions .payroll-action{min-width:0!important;min-height:32px!important;padding:5px 3px!important;font-size:9px!important;line-height:1.25!important;white-space:normal!important}
+@media(max-width:1200px){.payroll-design-a .payroll-table thead th{font-size:9px!important}.payroll-design-a .payroll-table tbody td{font-size:9px!important}.payroll-design-a .payroll-table td:has(.payroll-actions){width:160px!important;min-width:160px!important}.payroll-design-a .payroll-table td:has(.payroll-employee){width:135px!important;min-width:135px!important}.payroll-design-a .payroll-table td:has(.payroll-entitlements){width:115px!important;min-width:115px!important}}
+@media(max-width:700px){.payroll-design-a .payroll-a-tablewrap{padding-inline:0!important}.payroll-design-a .payroll-table thead th{font-size:8px!important;padding:8px 2px!important}.payroll-design-a .payroll-table tbody td{font-size:8px!important;padding:8px 2px!important}.payroll-design-a .payroll-table td:has(.payroll-actions){width:132px!important;min-width:132px!important}.payroll-design-a .payroll-actions .payroll-action{font-size:8px!important;min-height:29px!important}}
+</style>
+
+
+<style id="grandio-payroll-entitlements-compact-centered">
+/* Compact and centered entitlements column in the fixed register. */
+.payroll-design-a .payroll-table th:nth-child(n+3),
+.payroll-design-a .payroll-table td:nth-child(n+3){text-align:center!important}
+.payroll-design-a .payroll-table td.payroll-entitlements{width:105px!important;min-width:105px!important;padding-inline:3px!important;text-align:center!important}
+.payroll-design-a .payroll-table td.payroll-entitlements span,
+.payroll-design-a .payroll-table td.payroll-entitlements small{display:block!important;text-align:center!important;line-height:1.35!important;white-space:normal!important}
+.payroll-design-a .payroll-table td.payroll-entitlements b{display:inline-block!important;color:#fff!important;font-weight:800!important;text-align:center!important}
+.payroll-design-a .payroll-table thead th:nth-child(3){text-align:center!important;padding-inline:3px!important}
+@media(max-width:1200px){.payroll-design-a .payroll-table td.payroll-entitlements{width:92px!important;min-width:92px!important}}
+@media(max-width:700px){.payroll-design-a .payroll-table td.payroll-entitlements{width:78px!important;min-width:78px!important}.payroll-design-a .payroll-table td.payroll-entitlements b{font-size:8px!important}}
+</style>
