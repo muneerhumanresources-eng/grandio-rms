@@ -3364,3 +3364,24 @@ if(!document.getElementById('grandio-payslip-name-picker-style')){const s=docume
  const start=()=>{apply();const root=document.getElementById('hrTabContent');if(root)new MutationObserver(()=>requestAnimationFrame(apply)).observe(root,{childList:true,subtree:true})};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();</script>
+
+
+<style id="grandio-payroll-wide-register-layout">
+/* Wide register: preserve every payroll column and give actions usable space. */
+.payroll-design-a .payroll-a-tablewrap{overflow-x:auto!important;overflow-y:hidden!important;padding:10px 12px 15px!important;scrollbar-width:thin;scrollbar-color:#c49b48 #0b2843}
+.payroll-design-a .payroll-table{width:1450px!important;min-width:1450px!important;max-width:none!important;table-layout:fixed!important}
+.payroll-design-a .payroll-table td:has(.payroll-actions){width:220px!important;min-width:220px!important}
+.payroll-design-a .payroll-table td:has(.payroll-employee){width:220px!important;min-width:220px!important}
+.payroll-design-a .payroll-table td:has(.payroll-entitlements){width:190px!important;min-width:190px!important}
+.payroll-design-a .payroll-table td:has(.payroll-net){width:115px!important;min-width:115px!important}
+.payroll-design-a .payroll-table td:has(.payroll-qiwa){width:95px!important;min-width:95px!important}
+.payroll-design-a .payroll-table tbody td{font-size:12px!important;padding:13px 8px!important}
+.payroll-design-a .payroll-table thead th{font-size:12px!important;padding:13px 8px!important}
+.payroll-design-a .payroll-table .payroll-employee b{font-size:15px!important}
+.payroll-design-a .payroll-table .payroll-employee small{font-size:10px!important}
+.payroll-design-a .payroll-table .payroll-net{font-size:16px!important}
+.payroll-design-a .payroll-actions{grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-rows:minmax(34px,auto)!important;gap:6px!important}
+.payroll-design-a .payroll-actions .payroll-action{min-height:34px!important;font-size:10px!important;padding:6px 7px!important}
+@media(min-width:1450px){.payroll-design-a .payroll-a-tablewrap{margin-inline:-22px!important;padding-inline:22px!important}}
+@media(max-width:1150px){.payroll-design-a .payroll-table{width:1450px!important;min-width:1450px!important}.payroll-design-a .payroll-a-tablewrap{margin-inline:0!important}}
+</style>
