@@ -3564,7 +3564,15 @@ if(!document.getElementById('grandio-payslip-name-picker-style')){const s=docume
 </style>
 <script id="grandio-revenue-register-view-controller">(()=>{
  function ledgerPanel(){const t=document.getElementById('revenuesTable');return t?t.closest('.panel'):null}
+ function ensureScreen(panel){if(!panel)return null;let screen=document.getElementById('grandioRevenueRegisterScreen');if(!screen){screen=document.createElement('div');screen.id='grandioRevenueRegisterScreen';screen.className='grandio-revenue-register-screen';panel.parentNode.insertBefore(screen,panel);screen.appendChild(panel)}return screen}
  function ensureBack(panel){if(panel&&!panel.querySelector('#grandioRevenueRegisterBack')){const b=document.createElement('div');b.className='grandio-revenue-register-back';b.id='grandioRevenueRegisterBack';b.innerHTML='<div><h3>سجل الإيرادات والتحصيلات</h3><p>عرض مستقل للتفاصيل والفلاتر والطباعة والإجراءات.</p></div><button class="btn quiet" type="button" onclick="closeRevenueRegisterView()">عودة إلى الإيرادات</button>';panel.insertBefore(b,panel.firstChild)}}
- window.openRevenueRegisterView=function(){const root=document.getElementById('revenues'),panel=ledgerPanel();if(!root||!panel)return;panel.classList.add('grandio-revenue-register-panel');ensureBack(panel);root.classList.add('revenue-register-only');window.scrollTo({top:0,behavior:'smooth'});if(typeof renderRevenues==='function')renderRevenues()}
- window.closeRevenueRegisterView=function(){const root=document.getElementById('revenues'),panel=ledgerPanel();if(!root)return;root.classList.remove('revenue-register-only');if(panel)panel.classList.remove('grandio-revenue-register-panel');window.scrollTo({top:0,behavior:'smooth'})}
+ window.openRevenueRegisterView=function(){const root=document.getElementById('revenues'),panel=ledgerPanel();if(!root||!panel)return;const screen=ensureScreen(panel);ensureBack(panel);panel.classList.add('grandio-revenue-register-panel');screen.classList.add('active');root.classList.add('revenue-register-only');window.scrollTo({top:0,behavior:'smooth'});if(typeof renderRevenues==='function')renderRevenues()}
+ window.closeRevenueRegisterView=function(){const root=document.getElementById('revenues'),screen=document.getElementById('grandioRevenueRegisterScreen'),panel=ledgerPanel();if(!root)return;root.classList.remove('revenue-register-only');if(screen)screen.classList.remove('active');if(panel)panel.classList.remove('grandio-revenue-register-panel');window.scrollTo({top:0,behavior:'smooth'})}
 })();</script>
+
+<style id="grandio-revenue-register-screen-fix">
+#revenues>.grandio-revenue-register-screen{display:none!important}
+#revenues>.grandio-revenue-register-screen.active{display:block!important}
+#revenues.revenue-register-only>.grandio-revenue-register-screen{display:block!important}
+#revenues.revenue-register-only>.grandio-revenue-register-screen>.grandio-revenue-register-panel{display:block!important}
+</style>
