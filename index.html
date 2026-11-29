@@ -3515,3 +3515,19 @@ if(!document.getElementById('grandio-payslip-name-picker-style')){const s=docume
 @media(min-width:1500px){#revenues .panel:has(#revenuesTable) table{font-size:10px!important}#revenues .panel:has(#revenuesTable) th,#revenues .panel:has(#revenuesTable) td{padding:9px 3px!important}#revenues .revenue-daily-actions .btn{font-size:9px!important;min-height:32px!important}}
 @media(max-width:700px){#revenues .panel:has(#revenuesTable) table{font-size:7px!important}#revenues .panel:has(#revenuesTable) th,#revenues .panel:has(#revenuesTable) td{padding:6px 1px!important}#revenues .revenue-daily-actions .btn{font-size:7px!important;min-height:25px!important}}
 </style>
+
+<style id="grandio-revenue-english-prominent-numbers">
+#revenues .statement-card b,#revenues .statement-card strong,#revenues .statement-number,#revenues .statement-site td,#revenues .statement-site th,#revenues .revenue-statement-table td,#revenues .revenue-statement-table th,#revenues #revenuesTable td,#revenues #revenuesTable th,#revenues .revenue-daily-net,#revenues .revenue-daily-negative{font-variant-numeric:lining-nums tabular-nums!important;font-family:Arial,Tahoma,sans-serif!important}
+#revenues .statement-card b,#revenues .statement-card strong{font-weight:900!important}
+#revenues #revenuesTable td{font-weight:800!important;font-size:10px!important}
+#revenues #revenuesTable td:nth-child(6),#revenues #revenuesTable td:nth-child(7),#revenues #revenuesTable td:nth-child(8),#revenues #revenuesTable td:nth-child(16){font-size:11px!important;font-weight:900!important}
+#revenues #revenuesTable td:nth-child(6){color:#f5d477!important}
+#revenues #revenuesTable td:nth-child(7),#revenues #revenuesTable td:nth-child(8),#revenues #revenuesTable td:nth-child(16){color:#8de4c0!important}
+#revenues .statement-card b,#revenues .statement-card strong{letter-spacing:.15px}
+</style>
+<script id="grandio-revenue-english-number-controller">(()=>{
+ const map={'٠':'0','١':'1','٢':'2','٣':'3','٤':'4','٥':'5','٦':'6','٧':'7','٨':'8','٩':'9','٬':',','٫':'.'};
+ function convert(root=document.getElementById('revenues')){if(!root)return;const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);const nodes=[];let n;while(n=walker.nextNode()){if(n.parentElement?.closest('script,style,input,textarea,select,option'))continue;nodes.push(n)}nodes.forEach(x=>{const v=x.nodeValue;const next=v.replace(/[٠-٩٬٫]/g,c=>map[c]||c).replace(/ر\.س/g,'SAR');if(next!==v)x.nodeValue=next})}
+ function init(){convert();const old=window.renderRevenues;if(typeof old==='function'){window.renderRevenues=function(){const result=old.apply(this,arguments);setTimeout(()=>convert(),40);return result}}setTimeout(convert,250)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();</script>
