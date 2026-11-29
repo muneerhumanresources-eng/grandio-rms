@@ -3240,3 +3240,102 @@ if(!document.getElementById('grandio-payslip-name-picker-style')){const s=docume
 })();
 
 </script>
+
+
+<style id="grandio-payroll-final-readability-fix">
+/* Final payroll readability pass: compact rows, stable columns, single-line actions */
+.payroll-design-a .payroll-a-tablewrap{overflow:hidden!important;padding:0 10px 12px!important}
+.payroll-design-a .payroll-table{width:100%!important;min-width:0!important;max-width:none!important;table-layout:fixed!important;border-collapse:separate!important;border-spacing:0!important}
+.payroll-design-a .payroll-table thead th{padding:9px 4px!important;font-size:10px!important;line-height:1.25!important;white-space:normal!important;word-break:keep-all!important}
+.payroll-design-a .payroll-table thead tr.payroll-group-row th{padding:8px 5px!important;font-size:11px!important;white-space:nowrap!important}
+.payroll-design-a .payroll-table tbody td{padding:8px 4px!important;font-size:10px!important;line-height:1.25!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;vertical-align:middle!important}
+.payroll-design-a .payroll-table tbody tr:nth-child(even) td{background:#123b5a!important}
+.payroll-design-a .payroll-table tbody tr:hover td{background:#174667!important;box-shadow:none!important}
+.payroll-design-a .payroll-table .payroll-employee{width:17%!important;text-align:right!important;padding-right:9px!important;white-space:normal!important}
+.payroll-design-a .payroll-table .payroll-employee b{display:block!important;font-size:11px!important;line-height:1.25!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.payroll-design-a .payroll-table .payroll-employee small{display:block!important;font-size:8px!important;line-height:1.2!important;margin-top:3px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.payroll-design-a .payroll-table .payroll-entitlements{white-space:normal!important;text-align:right!important}
+.payroll-design-a .payroll-table .payroll-entitlements span,.payroll-design-a .payroll-table .payroll-entitlements small{display:block!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+.payroll-design-a .payroll-table .payroll-entitlements b{font-size:10px!important}
+.payroll-design-a .payroll-table .payroll-entitlements small{font-size:8px!important;margin-top:2px!important}
+.payroll-design-a .payroll-table .payroll-qiwa{font-size:10px!important;white-space:nowrap!important}
+.payroll-design-a .payroll-table .payroll-net{font-size:12px!important;white-space:nowrap!important}
+.payroll-design-a .payroll-table .payroll-shortfall{font-size:8px!important;line-height:1.15!important;white-space:nowrap!important}
+.payroll-design-a .payroll-actions{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:3px!important;white-space:nowrap!important}
+.payroll-design-a .payroll-action{min-width:0!important;width:auto!important;min-height:27px!important;padding:4px 5px!important;font-size:8px!important;line-height:1.1!important;white-space:nowrap!important;border-radius:5px!important}
+.payroll-design-a .payroll-status{display:inline-block!important;padding:4px 6px!important;font-size:8px!important;line-height:1.15!important;white-space:nowrap!important}
+.payroll-design-a .payroll-table th:nth-child(1),.payroll-design-a .payroll-table td:nth-child(1){width:4%!important}
+.payroll-design-a .payroll-table th:nth-child(2),.payroll-design-a .payroll-table td:nth-child(2){width:17%!important}
+.payroll-design-a .payroll-table th:nth-child(3),.payroll-design-a .payroll-table td:nth-child(3),.payroll-design-a .payroll-table th:nth-child(4),.payroll-design-a .payroll-table td:nth-child(4),.payroll-design-a .payroll-table th:nth-child(5),.payroll-design-a .payroll-table td:nth-child(5),.payroll-design-a .payroll-table th:nth-child(6),.payroll-design-a .payroll-table td:nth-child(6),.payroll-design-a .payroll-table th:nth-child(7),.payroll-design-a .payroll-table td:nth-child(7),.payroll-design-a .payroll-table th:nth-child(8),.payroll-design-a .payroll-table td:nth-child(8){width:7%!important}
+.payroll-design-a .payroll-table th:nth-child(9),.payroll-design-a .payroll-table td:nth-child(9){width:9%!important}
+.payroll-design-a .payroll-table th:nth-child(10),.payroll-design-a .payroll-table td:nth-child(10){width:8%!important}
+.payroll-design-a .payroll-table th:nth-child(11),.payroll-design-a .payroll-table td:nth-child(11){width:7%!important}
+.payroll-design-a .payroll-table th:nth-child(12),.payroll-design-a .payroll-table td:nth-child(12){width:17%!important}
+@media(max-width:1150px){.payroll-design-a .payroll-a-tablewrap{overflow-x:auto!important}.payroll-design-a .payroll-table{min-width:1080px!important}}
+</style>
+
+
+<style id="grandio-payroll-column-order-fix">
+/* Column widths follow semantic cells, regardless of RTL DOM order. */
+.payroll-design-a .payroll-table td:has(.payroll-actions),.payroll-design-a .payroll-table th:has(+ th .payroll-actions){width:17%!important}
+.payroll-design-a .payroll-table td:has(.payroll-actions){overflow:visible!important;white-space:nowrap!important}
+.payroll-design-a .payroll-table td:has(.payroll-status){width:8%!important}
+.payroll-design-a .payroll-table td:has(.payroll-net){width:9%!important}
+.payroll-design-a .payroll-table td:has(.payroll-qiwa){width:7%!important}
+.payroll-design-a .payroll-table td:has(.payroll-entitlements){width:15%!important}
+.payroll-design-a .payroll-table td:has(.payroll-employee){width:18%!important}
+.payroll-design-a .payroll-actions{width:100%!important;display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:4px!important}
+.payroll-design-a .payroll-actions .payroll-action{flex:1 1 0!important;min-width:0!important;width:auto!important;padding:5px 4px!important;font-size:8px!important;white-space:nowrap!important}
+</style>
+
+<script id="grandio-payroll-actions-layout-controller">(()=>{
+ const apply=()=>document.querySelectorAll('.payroll-design-a .payroll-actions').forEach(box=>{box.style.setProperty('display','flex','important');box.style.setProperty('flex-direction','row','important');box.style.setProperty('flex-wrap','nowrap','important');box.style.setProperty('align-items','center','important');box.style.setProperty('justify-content','center','important');box.style.setProperty('gap','4px','important');box.querySelectorAll('.payroll-action').forEach(btn=>{btn.style.setProperty('flex','1 1 0','important');btn.style.setProperty('width','auto','important');btn.style.setProperty('min-width','0','important');btn.style.setProperty('white-space','nowrap','important')})});
+ const start=()=>{apply();const root=document.getElementById('hrTabContent');if(root)new MutationObserver(()=>requestAnimationFrame(apply)).observe(root,{childList:true,subtree:true})};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();</script>
+
+
+<style id="grandio-payroll-model-1-approved-implementation">
+/* Approved Model 1 — navy/gold, centered readable register */
+.payroll-design-a{background:linear-gradient(145deg,#071a2d 0%,#0b2742 52%,#081a2d 100%)!important;color:#edf5fb!important;border:1px solid #d6b45e!important;border-radius:18px!important;padding:24px!important;box-shadow:0 18px 48px #04101d66!important}
+.payroll-design-a .payroll-a-pagehead{border-bottom:1px solid #d6b45e66!important;padding-bottom:18px!important;margin-bottom:20px!important}
+.payroll-design-a .payroll-a-pagehead h2{color:#f1d078!important;font-size:29px!important;font-weight:900!important}
+.payroll-design-a .payroll-a-pagehead p,.payroll-design-a .payroll-a-breadcrumb{color:#b9cddd!important}
+.payroll-design-a .payroll-a-period-badge{background:#173854!important;border:1px solid #d6b45e!important;color:#f2d47e!important}
+.payroll-design-a .payroll-a-metric{background:linear-gradient(145deg,#17486d,#10324f)!important;border:1px solid #467798!important;border-radius:12px!important;min-height:92px!important}
+.payroll-design-a .payroll-a-metric small{color:#c8d8e4!important;font-size:12px!important}
+.payroll-design-a .payroll-a-metric strong{color:#f1d078!important;font-size:24px!important;font-weight:900!important}
+.payroll-design-a .payroll-a-metric em{color:#a9c0d0!important}
+.payroll-design-a .payroll-a-toolbar{background:#102f4c!important;border:1px solid #466b86!important;border-radius:10px!important;padding:14px!important}
+.payroll-design-a .payroll-a-toolbar label{color:#e4eef5!important;font-size:12px!important}
+.payroll-design-a .payroll-a-toolbar .input,.payroll-design-a .payroll-a-toolbar select{background:#0a2540!important;border:1px solid #517894!important;color:#fff!important;height:42px!important}
+.payroll-design-a .payroll-a-actions{padding:16px 10px 12px!important}
+.payroll-design-a .payroll-a-actions h3{color:#f1d078!important;font-size:18px!important}
+.payroll-design-a .payroll-a-actions span{color:#b9cddd!important}
+.payroll-design-a .payroll-a-actions .btn.gold{background:linear-gradient(135deg,#e2bd62,#b1832f)!important;color:#10263d!important;border-color:#f0d17d!important;font-weight:900!important}
+.payroll-design-a .payroll-a-actions .btn.quiet{background:#173854!important;color:#e8f2f7!important;border-color:#527894!important}
+.payroll-design-a .payroll-a-tablewrap{background:#0b2843!important;border:1px solid #467798!important;border-radius:12px!important;padding:10px!important;overflow:hidden!important}
+.payroll-design-a .payroll-table{width:100%!important;min-width:0!important;background:#113b5c!important;border:1px solid #467798!important;border-radius:9px!important;overflow:hidden!important;table-layout:fixed!important}
+.payroll-design-a .payroll-table thead th{background:#c49b48!important;color:#12263e!important;border-left:1px solid #e9cc82!important;border-bottom:1px solid #e9cc82!important;padding:11px 5px!important;font-size:11px!important;font-weight:900!important;line-height:1.35!important;text-align:center!important;white-space:normal!important}
+.payroll-design-a .payroll-table thead tr.payroll-group-row th{background:#d0a951!important;color:#10263d!important;font-size:12px!important;padding:9px 6px!important}
+.payroll-design-a .payroll-table tbody td{background:#113b5c!important;color:#f1f5f7!important;border-bottom:1px solid #47728d!important;border-left:1px solid #47728d!important;padding:12px 5px!important;font-size:11px!important;font-weight:700!important;line-height:1.35!important;text-align:center!important;vertical-align:middle!important;white-space:nowrap!important}
+.payroll-design-a .payroll-table tbody tr:nth-child(even) td{background:#0f3452!important}
+.payroll-design-a .payroll-table tbody tr:hover td{background:#174667!important;box-shadow:none!important}
+.payroll-design-a .payroll-table .payroll-employee{text-align:right!important;padding-right:10px!important;white-space:normal!important}
+.payroll-design-a .payroll-table .payroll-employee b{color:#f3d47b!important;font-size:13px!important;font-weight:900!important}
+.payroll-design-a .payroll-table .payroll-employee small{color:#b4c9d8!important;font-size:9px!important;margin-top:4px!important}
+.payroll-design-a .payroll-table .payroll-entitlements{text-align:right!important;white-space:normal!important}
+.payroll-design-a .payroll-table .payroll-entitlements b{color:#f1f5f7!important;font-size:11px!important}
+.payroll-design-a .payroll-table .payroll-entitlements small{color:#b4c9d8!important;font-size:9px!important}
+.payroll-design-a .payroll-table .payroll-qiwa{color:#f0d078!important;background:#17486d!important;font-weight:900!important}
+.payroll-design-a .payroll-table .payroll-net{color:#86e4c9!important;font-size:15px!important;font-weight:900!important;white-space:nowrap!important}
+.payroll-design-a .payroll-table .payroll-net-negative,.payroll-design-a .payroll-table .payroll-net-negative b{color:#ffd0d4!important;background:#703344!important}
+.payroll-design-a .payroll-status{background:#f0d083!important;color:#12263e!important;border:0!important;border-radius:16px!important;padding:5px 8px!important;font-size:9px!important;font-weight:900!important;white-space:nowrap!important}
+.payroll-design-a .payroll-actions{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;align-items:center!important;justify-content:center!important;gap:4px!important;width:100%!important}
+.payroll-design-a .payroll-action{flex:1 1 0!important;min-width:0!important;min-height:28px!important;padding:5px 4px!important;border-radius:5px!important;background:#f4f7fa!important;color:#193653!important;border:0!important;font-size:8px!important;font-weight:900!important;white-space:nowrap!important}
+.payroll-design-a .payroll-action.pay{background:#e2bd62!important;color:#10263d!important}
+.payroll-design-a .payroll-action.delete{background:#a94252!important;color:#fff!important}
+.payroll-design-a .payroll-a-empty,.payroll-design-a .hr-empty{color:#c4d5df!important;background:#113b5c!important}
+.payroll-design-a .payroll-cards{padding:0 10px 14px!important}
+@media(max-width:1150px){.payroll-design-a .payroll-a-tablewrap{overflow-x:auto!important}.payroll-design-a .payroll-table{min-width:1080px!important}}
+</style>
