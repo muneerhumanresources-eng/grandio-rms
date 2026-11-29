@@ -3339,3 +3339,28 @@ if(!document.getElementById('grandio-payslip-name-picker-style')){const s=docume
 .payroll-design-a .payroll-cards{padding:0 10px 14px!important}
 @media(max-width:1150px){.payroll-design-a .payroll-a-tablewrap{overflow-x:auto!important}.payroll-design-a .payroll-table{min-width:1080px!important}}
 </style>
+
+
+<style id="grandio-payroll-mobile-readable-final-fix">
+/* Final screen fix: never overlap payroll actions or squeeze readable numbers. */
+.payroll-design-a .payroll-a-tablewrap{overflow:hidden!important;padding:10px!important}
+.payroll-design-a .payroll-table{width:100%!important;min-width:0!important;table-layout:fixed!important}
+.payroll-design-a .payroll-table td:has(.payroll-actions){width:16%!important;min-width:132px!important;padding:8px 6px!important;overflow:visible!important}
+.payroll-design-a .payroll-table td:has(.payroll-employee){width:18%!important;min-width:160px!important}
+.payroll-design-a .payroll-table td:has(.payroll-entitlements){width:16%!important;min-width:145px!important}
+.payroll-design-a .payroll-table td:has(.payroll-net){width:9%!important;min-width:78px!important}
+.payroll-design-a .payroll-table td:has(.payroll-qiwa){width:8%!important;min-width:70px!important}
+.payroll-design-a .payroll-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-rows:minmax(29px,auto)!important;gap:4px!important;width:100%!important;min-width:0!important;align-items:stretch!important}
+.payroll-design-a .payroll-actions .payroll-action{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;min-width:0!important;min-height:29px!important;height:auto!important;padding:5px 3px!important;font-size:9px!important;line-height:1.1!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:clip!important;flex:none!important}
+.payroll-design-a .payroll-table tbody td{font-size:11px!important;padding:11px 5px!important;line-height:1.35!important;overflow:hidden!important}
+.payroll-design-a .payroll-table .payroll-net{font-size:14px!important;font-weight:900!important}
+.payroll-design-a .payroll-table .payroll-employee b{font-size:13px!important;white-space:nowrap!important}
+.payroll-design-a .payroll-table .payroll-employee small{font-size:9px!important;white-space:nowrap!important}
+@media(max-width:1200px){.payroll-design-a .payroll-a-tablewrap{overflow-x:auto!important}.payroll-design-a .payroll-table{min-width:1180px!important}.payroll-design-a .payroll-table td:has(.payroll-actions){min-width:145px!important}.payroll-design-a .payroll-actions .payroll-action{font-size:10px!important}}
+</style>
+
+<script id="grandio-payroll-actions-grid-lock">(()=>{
+ const apply=()=>document.querySelectorAll('.payroll-design-a .payroll-actions').forEach(box=>{box.style.setProperty('display','grid','important');box.style.setProperty('grid-template-columns','repeat(2,minmax(0,1fr))','important');box.style.setProperty('grid-auto-rows','minmax(29px,auto)','important');box.style.setProperty('gap','4px','important');box.querySelectorAll('.payroll-action').forEach(btn=>{btn.style.setProperty('display','flex','important');btn.style.setProperty('flex','none','important');btn.style.setProperty('width','100%','important');btn.style.setProperty('min-width','0','important');btn.style.setProperty('min-height','29px','important');btn.style.setProperty('align-items','center','important');btn.style.setProperty('justify-content','center','important');btn.style.setProperty('white-space','nowrap','important')})});
+ const start=()=>{apply();const root=document.getElementById('hrTabContent');if(root)new MutationObserver(()=>requestAnimationFrame(apply)).observe(root,{childList:true,subtree:true})};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();</script>
