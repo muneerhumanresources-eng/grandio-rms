@@ -1095,6 +1095,7 @@ body{background:radial-gradient(ellipse at 18% 0%,#684454 0,#302433 38%,#1f1924 
    <div class="data-note"><b>نطاق هذه الإضافة</b><span>الكتالوج للتسعير وتسجيل التكلفة وهامش الربح فقط؛ لا يتابع كميات المخزون أو حركات الشراء في هذه النسخة.</span></div>
   </section>
   <section id="revenues" class="view">
+   <div class="grandio-revenue-register-launcher"><div class="grandio-revenue-register-launcher-copy"><span class="grandio-revenue-register-launcher-icon">▤</span><div><strong>سجل الإيرادات والتحصيلات</strong><small>افتح السجل التفصيلي في شاشة مستقلة مع الفلاتر والطباعة والتعديل والحذف</small></div></div><button class="btn gold" type="button" onclick="openRevenueRegisterView()">فتح السجل</button></div>
    <div class="hero"><div><span class="eyebrow">GRANDIO · COLLECTIONS</span><h2>الإيرادات والتحصيلات</h2><p>سجل التحصيلات حسب الفندق والبند، مع فصل الاستردادات والعجز وصرف العهدة وإظهار إجمالي كل بند.</p></div><div class="hero-actions"><button class="btn gold" type="button" onclick="document.getElementById('revFormTitle').scrollIntoView({behavior:'smooth'})">إضافة حركة</button></div></div>
    <section class="panel revenue-statement" id="revenueStatement">
     <div class="print-only-header" id="revenuePrintHeader">
@@ -3551,3 +3552,19 @@ if(!document.getElementById('grandio-payslip-name-picker-style')){const s=docume
 #revenues #revenuesTable td{font-weight:400!important}
 #revenues #revenuesTable td:nth-child(6),#revenues #revenuesTable td:nth-child(7),#revenues #revenuesTable td:nth-child(8),#revenues #revenuesTable td:nth-child(16),#revenues #revenuesTable .revenue-daily-net,#revenues #revenuesTable .revenue-daily-negative{font-weight:400!important}
 </style>
+
+<style id="grandio-revenue-register-view-style">
+.grandio-revenue-register-launcher{display:flex;align-items:center;justify-content:space-between;gap:16px;margin:0 0 14px;padding:14px 18px;border:1px solid #8b6b35;border-radius:16px;background:linear-gradient(115deg,#182d43,#0d1e31);box-shadow:0 10px 26px #0002}
+.grandio-revenue-register-launcher-copy{display:flex;align-items:center;gap:12px}.grandio-revenue-register-launcher-icon{width:42px;height:42px;display:grid;place-items:center;border:1px solid #c9a453;border-radius:12px;color:#f0d58e;font-size:22px;background:#c9a45318}.grandio-revenue-register-launcher strong{display:block;color:#f1d995;font-size:14px}.grandio-revenue-register-launcher small{display:block;margin-top:4px;color:#b8c8d4;font-size:10px}.grandio-revenue-register-launcher .btn{min-width:170px}
+.grandio-revenue-register-back{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;padding-bottom:11px;border-bottom:1px solid #35516b}.grandio-revenue-register-back h3{margin:0;color:#f1d995}.grandio-revenue-register-back p{margin:4px 0 0;color:#aebfca;font-size:10px}
+#revenues.revenue-register-only>.grandio-revenue-register-launcher{display:none!important}
+#revenues.revenue-register-only>.hero,#revenues.revenue-register-only>#revenueStatement,#revenues.revenue-register-only>.revenue-legacy-summary,#revenues.revenue-register-only>.panel:not(.grandio-revenue-register-panel){display:none!important}
+#revenues.revenue-register-only>.grandio-revenue-register-panel{display:block!important}
+@media(max-width:700px){.grandio-revenue-register-launcher{display:block}.grandio-revenue-register-launcher-copy{margin-bottom:11px}.grandio-revenue-register-launcher .btn{width:100%}.grandio-revenue-register-back{align-items:flex-start;flex-direction:column}}
+</style>
+<script id="grandio-revenue-register-view-controller">(()=>{
+ function ledgerPanel(){const t=document.getElementById('revenuesTable');return t?t.closest('.panel'):null}
+ function ensureBack(panel){if(panel&&!panel.querySelector('#grandioRevenueRegisterBack')){const b=document.createElement('div');b.className='grandio-revenue-register-back';b.id='grandioRevenueRegisterBack';b.innerHTML='<div><h3>سجل الإيرادات والتحصيلات</h3><p>عرض مستقل للتفاصيل والفلاتر والطباعة والإجراءات.</p></div><button class="btn quiet" type="button" onclick="closeRevenueRegisterView()">عودة إلى الإيرادات</button>';panel.insertBefore(b,panel.firstChild)}}
+ window.openRevenueRegisterView=function(){const root=document.getElementById('revenues'),panel=ledgerPanel();if(!root||!panel)return;panel.classList.add('grandio-revenue-register-panel');ensureBack(panel);root.classList.add('revenue-register-only');window.scrollTo({top:0,behavior:'smooth'});if(typeof renderRevenues==='function')renderRevenues()}
+ window.closeRevenueRegisterView=function(){const root=document.getElementById('revenues'),panel=ledgerPanel();if(!root)return;root.classList.remove('revenue-register-only');if(panel)panel.classList.remove('grandio-revenue-register-panel');window.scrollTo({top:0,behavior:'smooth'})}
+})();</script>
