@@ -3499,3 +3499,19 @@ if(!document.getElementById('grandio-payslip-name-picker-style')){const s=docume
 #revenues .revenue-daily-actions .row-actions{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:3px!important}
 #revenues .revenue-daily-actions .btn{font-size:8px!important;padding:5px 2px!important;min-width:0!important;white-space:normal!important}
 </style>
+
+<style id="grandio-revenue-detail-layout-fix">
+#revenues .panel:has(#revenuesTable) table{table-layout:fixed!important;width:100%!important;font-size:9px!important}
+#revenues .panel:has(#revenuesTable) th,#revenues .panel:has(#revenuesTable) td{padding:8px 2px!important;line-height:1.3!important;word-break:normal!important;overflow-wrap:anywhere!important}
+#revenues .panel:has(#revenuesTable) th:nth-child(1),#revenues .panel:has(#revenuesTable) td:nth-child(1){width:12%!important}
+#revenues .panel:has(#revenuesTable) th:nth-child(2),#revenues .panel:has(#revenuesTable) td:nth-child(2),#revenues .panel:has(#revenuesTable) th:nth-child(3),#revenues .panel:has(#revenuesTable) td:nth-child(3),#revenues .panel:has(#revenuesTable) th:nth-child(4),#revenues .panel:has(#revenuesTable) td:nth-child(4),#revenues .panel:has(#revenuesTable) th:nth-child(5),#revenues .panel:has(#revenuesTable) td:nth-child(5){width:5%!important}
+#revenues .panel:has(#revenuesTable) th:nth-child(6),#revenues .panel:has(#revenuesTable) td:nth-child(6){width:6%!important}
+#revenues .panel:has(#revenuesTable) th:nth-child(7),#revenues .panel:has(#revenuesTable) td:nth-child(7),#revenues .panel:has(#revenuesTable) th:nth-child(8),#revenues .panel:has(#revenuesTable) td:nth-child(8){width:6%!important}
+#revenues .panel:has(#revenuesTable) th:nth-child(n+9):nth-child(-n+15),#revenues .panel:has(#revenuesTable) td:nth-child(n+9):nth-child(-n+15){width:4.5%!important}
+#revenues .panel:has(#revenuesTable) th:nth-child(16),#revenues .panel:has(#revenuesTable) td:nth-child(16){width:6%!important}
+#revenues .panel:has(#revenuesTable) th:nth-child(17),#revenues .panel:has(#revenuesTable) td:nth-child(17){width:9%!important}
+#revenues .revenue-daily-actions .row-actions{display:grid!important;grid-template-columns:1fr 1fr!important;gap:4px!important;width:100%!important}
+#revenues .revenue-daily-actions .btn{display:block!important;width:100%!important;min-height:29px!important;padding:5px 2px!important;font-size:8px!important;line-height:1.2!important;white-space:normal!important}
+@media(min-width:1500px){#revenues .panel:has(#revenuesTable) table{font-size:10px!important}#revenues .panel:has(#revenuesTable) th,#revenues .panel:has(#revenuesTable) td{padding:9px 3px!important}#revenues .revenue-daily-actions .btn{font-size:9px!important;min-height:32px!important}}
+@media(max-width:700px){#revenues .panel:has(#revenuesTable) table{font-size:7px!important}#revenues .panel:has(#revenuesTable) th,#revenues .panel:has(#revenuesTable) td{padding:6px 1px!important}#revenues .revenue-daily-actions .btn{font-size:7px!important;min-height:25px!important}}
+</style>
