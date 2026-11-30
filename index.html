@@ -3178,7 +3178,13 @@ const old=window.hrTab;if(typeof old==='function')window.hrTab=function(t){const
  const enhance=()=>ids.forEach(id=>{const el=document.getElementById(id);if(!el)return;el.type='date';el.lang='ar-SA';el.dir='ltr';el.setAttribute('aria-label','اختيار تاريخ الحضور والانصراف');if(!el.__grandioNativePicker){el.addEventListener('click',()=>{try{if(typeof el.showPicker==='function')el.showPicker()}catch(_){}});el.__grandioNativePicker=true}});
  const boot=()=>{enhance();const root=document.getElementById('hr');if(root&&!root.__grandioAttendanceDateObserver){const ob=new MutationObserver(enhance);ob.observe(root,{subtree:true,childList:true});root.__grandioAttendanceDateObserver=ob}};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
-})();</script></html>');w.document.close();setTimeout(()=>w.print(),250)};
+})();</script><style id="grandio-payroll-white-table-borders">
+/* حدود بيضاء واضحة لكشف الرواتب — العرض فقط دون تغيير الحسابات أو البيانات */
+.payroll-design-a .payroll-a-tablewrap{border:1px solid #fff!important;border-radius:10px!important;background:#0e2d49!important}
+.payroll-design-a .payroll-table{border:1px solid #fff!important;border-collapse:collapse!important;border-spacing:0!important}
+.payroll-design-a .payroll-table thead th,.payroll-design-a .payroll-table tbody td{border:1px solid rgba(255,255,255,.92)!important}
+.payroll-design-a .payroll-table tbody tr:hover td{border-color:#fff!important}
+</style></html>');w.document.close();setTimeout(()=>w.print(),250)};
 })();</script><script id="grandio-device-approval-firebase-controller">(()=>{
  const statusLabel={pending:'غير معتمد / بانتظار الموافقة',approved:'الجهاز معتمد',suspended:'الجهاز موقوف',blocked:'الجهاز محظور'};
  const q=id=>document.getElementById(id),safe=x=>typeof esc==='function'?esc(String(x??'')):String(x??'');
