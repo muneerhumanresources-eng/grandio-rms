@@ -2111,7 +2111,7 @@ function employees(x){return allEmployees(x).filter(v=>!v.archivedAt)}
 function currentName(){return scope()==='*'?'كل الفنادق':(branch()?.name||'اختر فندقًا محددًا')}
 function syncHrBranchSelector(){const el=$("hrBranchScope");if(!el)return;const selected=scope(),list=Array.isArray(db?.branches)?db.branches.filter(x=>x.active!==false):[];el.innerHTML='<option value="*">كل الفنادق</option>'+list.map(x=>'<option value="'+escHr(x.id)+'">'+escHr(x.name)+'</option>').join('');el.value=[...el.options].some(x=>x.value===selected)?selected:'*'}
 function setHrBranchScope(value){const next=String(value||'*');localStorage.setItem('GRANDIO_HR_BRANCH_SCOPE_V1',next);if(typeof activeScope==='function')localStorage.setItem('GRANDIO_HR_LAST_GLOBAL_SCOPE_V1',String(activeScope()||'*'));const el=$("hrBranchScope");if(el)el.value=next;render()};window.setHrBranchScope=setHrBranchScope
-function fmtN(n){return Number(n||0).toLocaleString('ar-SA',{maximumFractionDigits:2})}
+function fmtN(n){return Number(n||0).toLocaleString('en-US',{maximumFractionDigits:2})}
 function activeClass(t){return t===tab?' active':''}
 function shell(content){const b=branch();syncHrBranchSelector();const host=$('hrTabContent'),shellEl=document.querySelector('.hr-shell');if(host)host.classList.remove('advance-form-mode');if(shellEl)shellEl.classList.remove('advance-full-page');if(host)host.innerHTML=content;document.querySelectorAll('.hr-tab').forEach(x=>x.classList.toggle('active',x.dataset.hrTab===tab));if(!b&&scope()!=='*'){$('hrError').textContent='اختر فندقًا محددًا قبل إضافة أو تعديل سجلات الموارد البشرية.';$('hrError').style.display='block'}else{$('hrError').style.display='none'}}
 function syncHrScopeFromGlobal(){const globalId=typeof activeScope==='function'?String(activeScope()||'*'):null;if(globalId===null)return;const last=localStorage.getItem('GRANDIO_HR_LAST_GLOBAL_SCOPE_V1');if(last===null||last!==globalId){localStorage.setItem('GRANDIO_HR_BRANCH_SCOPE_V1',globalId);localStorage.setItem('GRANDIO_HR_LAST_GLOBAL_SCOPE_V1',globalId)}}
@@ -2536,7 +2536,7 @@ window.exportShopsCsv=()=>{const rows=[['النوع','المحل','المستأ�
 <script id="grandio-payroll-approved-design">
 (()=>{
  const escP=x=>typeof esc==='function'?esc(String(x??'')):String(x??'').replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
- const fmtP=n=>Number(n||0).toLocaleString('ar-SA',{minimumFractionDigits:2,maximumFractionDigits:2});
+ const fmtP=n=>Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
  const monthP=()=>new Date().toISOString().slice(0,7);
  const hrP=()=>{try{return JSON.parse(localStorage.getItem('GRANDIO_HR_MODULE_V1')||'null')||{employees:[],payroll:[],attendance:[],contracts:[],requests:[],advances:[]}}catch(_){return {employees:[],payroll:[],attendance:[],contracts:[],requests:[],advances:[]}}};
  const branchesP=()=>Array.isArray(db?.branches)?db.branches:[];
@@ -3195,7 +3195,7 @@ const old=window.hrTab;if(typeof old==='function')window.hrTab=function(t){const
 const KEY='GRANDIO_HR_MODULE_V1';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=x=>Number.isFinite(Number(x))?Number(x):0;
-const money=x=>new Intl.NumberFormat('ar-SA',{minimumFractionDigits:2,maximumFractionDigits:2}).format(num(x));
+const money=x=>new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).format(num(x));
 const has=(o,k)=>Object.prototype.hasOwnProperty.call(o,k)&&o[k]!==null&&o[k]!=='';
 function read(){try{const x=JSON.parse(localStorage.getItem(KEY)||'null');return x&&typeof x==='object'?x:{employees:[],payroll:[],advances:[],attendance:[]}}catch(_){return {employees:[],payroll:[],advances:[],attendance:[]}}}
 function branchName(id){try{const list=typeof db!=='undefined'&&Array.isArray(db.branches)?db.branches:[];return list.find(v=>String(v.id)===String(id))?.name||'—'}catch(_){return '—'}}
