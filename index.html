@@ -3173,6 +3173,11 @@ const old=window.hrTab;if(typeof old==='function')window.hrTab=function(t){const
  window.closeRevenueSectionView=()=>{const r=root();if(!r)return;r.classList.remove('revenue-section-view-mode','revenue-summary-view-mode');r.classList.add('revenue-sections-home-mode');document.querySelectorAll('#revenues>.grandio-revenue-section-target').forEach(x=>x.classList.remove('grandio-revenue-section-target'));window.scrollTo({top:0,behavior:'smooth'})};
  const init=()=>{const r=root();if(r&&!r.__grandioRevenueTwoSections){r.classList.add('revenue-sections-home-mode');r.__grandioRevenueTwoSections=true}};
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();</script><style id="grandio-attendance-native-date-style">#hr input[type="date"]{direction:ltr;text-align:center;cursor:pointer}#hr input[type="date"]::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.92;filter:brightness(1.25)}</style><script id="grandio-attendance-native-date-controller">(()=>{
+ const ids=['hrAttDate','hrAttendanceDay'];
+ const enhance=()=>ids.forEach(id=>{const el=document.getElementById(id);if(!el)return;el.type='date';el.lang='ar-SA';el.dir='ltr';el.setAttribute('aria-label','اختيار تاريخ الحضور والانصراف');if(!el.__grandioNativePicker){el.addEventListener('click',()=>{try{if(typeof el.showPicker==='function')el.showPicker()}catch(_){}});el.__grandioNativePicker=true}});
+ const boot=()=>{enhance();const root=document.getElementById('hr');if(root&&!root.__grandioAttendanceDateObserver){const ob=new MutationObserver(enhance);ob.observe(root,{subtree:true,childList:true});root.__grandioAttendanceDateObserver=ob}};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 })();</script></html>');w.document.close();setTimeout(()=>w.print(),250)};
 })();</script><script id="grandio-device-approval-firebase-controller">(()=>{
  const statusLabel={pending:'غير معتمد / بانتظار الموافقة',approved:'الجهاز معتمد',suspended:'الجهاز موقوف',blocked:'الجهاز محظور'};
