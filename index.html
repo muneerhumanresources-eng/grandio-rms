@@ -3576,3 +3576,22 @@ if(!document.getElementById('grandio-payslip-name-picker-style')){const s=docume
 #revenues.revenue-register-only>.grandio-revenue-register-screen{display:block!important}
 #revenues.revenue-register-only>.grandio-revenue-register-screen>.grandio-revenue-register-panel{display:block!important}
 </style>
+<style id="grandio-revenue-number-popover-style">
+#grandioRevenueNumberPopover{position:fixed;z-index:10040;display:none;min-width:210px;max-width:min(360px,calc(100vw - 28px));padding:16px 18px;border:1px solid #c9a453;border-radius:14px;background:linear-gradient(145deg,#102c45,#091a2b);color:#f7f1df;box-shadow:0 16px 42px #0008;direction:rtl;text-align:center;transform:translate(-50%,-100%)}
+#grandioRevenueNumberPopover.show{display:block;animation:grandioRevenueNumberPop .16s ease-out}
+#grandioRevenueNumberPopover .grandio-popover-label{display:block;margin-bottom:8px;color:#b8c9d4;font-size:11px;line-height:1.5}
+#grandioRevenueNumberPopover .grandio-popover-value{display:block;color:#f5d98e;font-family:Arial,Tahoma,sans-serif;font-size:24px;font-weight:400;direction:ltr;unicode-bidi:plaintext;line-height:1.35;white-space:nowrap}
+#grandioRevenueNumberPopover .grandio-popover-close{margin-top:12px;padding:5px 14px;border:1px solid #526d82;border-radius:8px;background:#19364e;color:#d8e3e9;cursor:pointer;font-size:10px}
+#revenues #revenuesTable td.grandio-revenue-number-clickable{cursor:zoom-in;transition:background .15s ease,box-shadow .15s ease}
+#revenues #revenuesTable td.grandio-revenue-number-clickable:hover{background:rgba(201,164,83,.14)!important;box-shadow:inset 0 0 0 1px #c9a45366}
+@keyframes grandioRevenueNumberPop{from{opacity:0;transform:translate(-50%,-92%) scale(.96)}to{opacity:1;transform:translate(-50%,-100%) scale(1)}}
+</style>
+<script id="grandio-revenue-number-popover-controller">(()=>{
+ let pop=null;
+ const clean=t=>String(t||'').replace(/[\u200e\u200f\u061c]/g,'').trim();
+ function close(){if(pop){pop.classList.remove('show');pop=null}}
+ function show(cell){close();const table=cell.closest('table'),row=cell.closest('tr');if(!table||!row)return;const head=table.querySelectorAll('thead tr:last-child th'),idx=[...row.cells].indexOf(cell),label=clean(head[idx]?.textContent)||'المبلغ',value=clean(cell.textContent)||'0.00';pop=document.createElement('div');pop.id='grandioRevenueNumberPopover';pop.innerHTML='<span class="grandio-popover-label">'+label+'</span><strong class="grandio-popover-value"></strong><button type="button" class="grandio-popover-close">إغلاق</button>';pop.querySelector('.grandio-popover-value').textContent=value;pop.querySelector('button').onclick=close;document.body.appendChild(pop);const r=cell.getBoundingClientRect(),x=Math.min(Math.max(r.left+r.width/2,115),innerWidth-115),y=Math.max(r.top-8,150);pop.style.left=x+'px';pop.style.top=y+'px';requestAnimationFrame(()=>pop.classList.add('show'))}
+ function bind(){const table=document.getElementById('revenuesTable');if(!table||table.dataset.numberPopoverBound)return;table.dataset.numberPopoverBound='1';table.addEventListener('click',e=>{const cell=e.target.closest('td');if(!cell||e.target.closest('button,a,input,select,textarea')||cell.classList.contains('revenue-daily-actions'))return;if(!cell.textContent.trim())return;cell.classList.add('grandio-revenue-number-clickable');show(cell)})}
+ document.addEventListener('click',e=>{if(pop&&!e.target.closest('#grandioRevenueNumberPopover')&&!e.target.closest('#revenuesTable'))close()});document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ const boot=()=>bind();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();window.grandioBindRevenueNumberPopover=bind;
+})();</script>
