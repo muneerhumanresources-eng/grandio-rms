@@ -6160,9 +6160,9 @@ if(!document.getElementById('grandio-payslip-name-picker-style')){const s=docume
   box.append(prev,month,year,next);input.insertAdjacentElement('afterend',box);
   const fillYears=(selected)=>{const current=new Date().getFullYear(),low=Math.min(2000,selected),high=Math.max(current+8,selected);year.innerHTML='';for(let y=low;y<=high;y++){const o=make('option','',String(y));o.value=String(y);year.appendChild(o)}};
   const sync=()=>{const value=input.value||new Date().toISOString().slice(0,7);if(!input.value)input.value=value;const parts=value.split('-'),y=Number(parts[0])||new Date().getFullYear(),m=String(Number(parts[1])||new Date().getMonth()+1).padStart(2,'0');if(![...year.options].some(o=>o.value===String(y)))fillYears(y);month.value=m;year.value=String(y)};
-  const apply=()=>{input.value=year.value+'-'+month.value;input.dispatchEvent(new Event('change',{bubbles:true}))};
+  const apply=()=>{const nextValue=year.value+'-'+month.value;['dashMonth','executiveKpiMonth'].forEach(targetId=>{const target=document.getElementById(targetId);if(!target)return;target.value=nextValue;const targetBox=target.nextElementSibling;if(targetBox?.classList.contains('grandio-month-control')){targetBox.querySelector('.grandio-month-select').value=month.value;targetBox.querySelector('.grandio-year-select').value=year.value}});const dashboardMonth=document.getElementById('dashMonth');if(dashboardMonth)dashboardMonth.dispatchEvent(new Event('change',{bubbles:true}))};
   month.addEventListener('change',apply);year.addEventListener('change',apply);
-  const shift=(amount)=>{const [y,m]=input.value.split('-').map(Number),d=new Date(y,m-1+amount,1);input.value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');sync();input.dispatchEvent(new Event('change',{bubbles:true}))};
+  const shift=(amount)=>{const [y,m]=input.value.split('-').map(Number),d=new Date(y,m-1+amount,1),nextMonth=String(d.getMonth()+1).padStart(2,'0'),nextYear=String(d.getFullYear());if(![...year.options].some(o=>o.value===nextYear))fillYears(Number(nextYear));month.value=nextMonth;year.value=nextYear;apply()};
   prev.addEventListener('click',()=>shift(-1));next.addEventListener('click',()=>shift(1));
   input.addEventListener('change',sync);fillYears(Number((input.value||new Date().toISOString().slice(0,7)).slice(0,4)));sync();
  }
