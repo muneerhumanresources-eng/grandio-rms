@@ -5903,7 +5903,7 @@ if(!document.getElementById('grandio-payslip-name-picker-style')){const s=docume
 
 <style id="grandio-payroll-wide-register-layout">
 /* Wide register: preserve every payroll column and give actions usable space. */
-.payroll-design-a .payroll-a-tablewrap{overflow-x:auto!important;overflow-y:hidden!important;padding:10px 12px 15px!important;scrollbar-width:thin;scrollbar-color:#c49b48 #0b2843}
+.payroll-design-a .payroll-a-tablewrap{overflow-x:hidden!important;overflow-y:hidden!important;padding:10px 12px 15px!important;scrollbar-width:thin;scrollbar-color:#c49b48 #0b2843}
 .payroll-design-a .payroll-table{width:1450px!important;min-width:1450px!important;max-width:none!important;table-layout:fixed!important}
 .payroll-design-a .payroll-table td:has(.payroll-actions){width:220px!important;min-width:220px!important}
 .payroll-design-a .payroll-table td:has(.payroll-employee){width:220px!important;min-width:220px!important}
@@ -6011,15 +6011,42 @@ if(!document.getElementById('grandio-payslip-name-picker-style')){const s=docume
 #revenues .panel:has(#revenuesTable) .revenue-daily-caption{margin:0 0 9px;padding:9px 12px;border-right:3px solid #d3ae53;border-radius:8px;background:#102c44;color:#e9d58f;font-size:11px;font-weight:800}
 @media(max-width:900px){#revenues .panel:has(#revenuesTable) table{font-size:8px!important}#revenues .panel:has(#revenuesTable) th,#revenues .panel:has(#revenuesTable) td{padding:7px 2px!important}}
 
-#revenues .panel:has(#revenuesTable) .table-wrap{overflow-x:auto!important;overflow-y:hidden!important;border:1px solid #41677e!important;border-radius:12px!important;background:#0b1d31!important}
-#revenues .panel:has(#revenuesTable) table{width:100%!important;min-width:1500px!important;table-layout:fixed!important;border-collapse:collapse!important}
+#revenues .panel:has(#revenuesTable) .table-wrap{overflow-x:hidden!important;overflow-y:hidden!important;border:1px solid #41677e!important;border-radius:12px!important;background:#0b1d31!important}
+#revenues .panel:has(#revenuesTable) table{width:100%!important;min-width:0!important;table-layout:fixed!important;border-collapse:collapse!important}
 #revenues .panel:has(#revenuesTable) th,#revenues .panel:has(#revenuesTable) td{padding:13px 5px!important;text-align:center!important;vertical-align:middle!important;white-space:normal!important;border-left:1px solid rgba(82,126,153,.45)!important}
 #revenues .panel:has(#revenuesTable) th{background:linear-gradient(180deg,#1d5065,#173a55)!important;color:#f5d477!important;font-size:12px!important;font-weight:800!important;line-height:1.45!important}
 #revenues .panel:has(#revenuesTable) td{color:#edf4fb!important;background:#102a43!important;font-size:12px!important;font-weight:600!important;line-height:1.5!important}
 #revenues .panel:has(#revenuesTable) th:first-child,#revenues .panel:has(#revenuesTable) td:first-child{width:13%!important}
 #revenues .panel:has(#revenuesTable) th:nth-child(12),#revenues .panel:has(#revenuesTable) td:nth-child(12),#revenues .panel:has(#revenuesTable) th:nth-child(13),#revenues .panel:has(#revenuesTable) td:nth-child(13){background:#26384a!important;color:#f3d98f!important}
 #revenues .panel:has(#revenuesTable) tr.revenue-daily-total td{background:linear-gradient(90deg,#294e60,#1a394f)!important;color:#ffe29a!important;border-top:2px solid #d3ae53!important;font-weight:900!important}
-@media(max-width:700px){#revenues .panel:has(#revenuesTable) table{min-width:1500px!important}#revenues .panel:has(#revenuesTable) th,#revenues .panel:has(#revenuesTable) td{padding:10px 4px!important;font-size:11px!important}}
+@media(max-width:700px){#revenues .panel:has(#revenuesTable) table{min-width:0!important}#revenues .panel:has(#revenuesTable) th,#revenues .panel:has(#revenuesTable) td{padding:10px 4px!important;font-size:11px!important}}
+
+#revenues .panel:has(#revenuesTable) .table-wrap{overflow-x:hidden!important;overflow-y:hidden!important}
+#revenues .panel:has(#revenuesTable) table{width:100%!important;min-width:0!important;table-layout:fixed!important}
+#revenues .panel:has(#revenuesTable) th,#revenues .panel:has(#revenuesTable) td{overflow-wrap:anywhere!important;word-break:normal!important;padding-left:2px!important;padding-right:2px!important;font-size:9px!important}
+#revenues .panel:has(#revenuesTable) th:first-child,#revenues .panel:has(#revenuesTable) td:first-child{width:11%!important}
+@media(max-width:1050px){#revenues .panel:has(#revenuesTable) th,#revenues .panel:has(#revenuesTable) td{font-size:8px!important;padding-top:6px!important;padding-bottom:6px!important}}
+@media(max-width:700px){
+ #revenues .panel:has(#revenuesTable) .table-wrap{overflow:hidden!important}
+ #revenues .panel:has(#revenuesTable) table,#revenues .panel:has(#revenuesTable) tbody{display:block!important;width:100%!important;min-width:0!important}
+ #revenues .panel:has(#revenuesTable) thead{display:none!important}
+ #revenues .panel:has(#revenuesTable) tbody tr{display:block!important;margin:0 0 12px!important;border:1px solid #41677e!important;border-radius:10px!important;overflow:hidden!important}
+ #revenues .panel:has(#revenuesTable) tbody td{display:flex!important;width:100%!important;min-height:34px!important;align-items:center!important;justify-content:space-between!important;gap:10px!important;padding:7px 10px!important;text-align:left!important;font-size:12px!important;white-space:normal!important;border-bottom:1px solid rgba(82,126,153,.3)!important}
+ #revenues .panel:has(#revenuesTable) tbody td::before{font-weight:800!important;color:#f3d98f!important;text-align:right!important;flex:0 0 42%!important}
+ #revenues .panel:has(#revenuesTable) tbody td:nth-child(1)::before{content:'اليوم والتاريخ'}
+ #revenues .panel:has(#revenuesTable) tbody td:nth-child(2)::before{content:'نقدي'}
+ #revenues .panel:has(#revenuesTable) tbody td:nth-child(3)::before{content:'شبكة مدى'}
+ #revenues .panel:has(#revenuesTable) tbody td:nth-child(4)::before{content:'تحويل بنكي'}
+ #revenues .panel:has(#revenuesTable) tbody td:nth-child(5)::before{content:'زيادة نقدي'}
+ #revenues .panel:has(#revenuesTable) tbody td:nth-child(6)::before{content:'استرداد نقدي'}
+ #revenues .panel:has(#revenuesTable) tbody td:nth-child(7)::before{content:'استرداد تحويل'}
+ #revenues .panel:has(#revenuesTable) tbody td:nth-child(8)::before{content:'عجز نقد'}
+ #revenues .panel:has(#revenuesTable) tbody td:nth-child(9)::before{content:'عجز شبكة'}
+ #revenues .panel:has(#revenuesTable) tbody td:nth-child(10)::before{content:'استرجاع نقدي'}
+ #revenues .panel:has(#revenuesTable) tbody td:nth-child(11)::before{content:'استرجاع تحويل'}
+ #revenues .panel:has(#revenuesTable) tbody td:nth-child(12)::before{content:'إجمالي قبل'}
+ #revenues .panel:has(#revenuesTable) tbody td:nth-child(13)::before{content:'صافي بعد'}
+}
 </style>
 <script id="grandio-revenue-daily-register-controller">(()=>{
  const cats=['نقدي','شبكة مدى','تحويل بنكي','غير مصنف','زيادة نقد','استرداد نقدي','استرداد تحويل','عجز نقد','عجز شبكة'];
