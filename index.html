@@ -6010,6 +6010,16 @@ if(!document.getElementById('grandio-payslip-name-picker-style')){const s=docume
 #revenues .panel:has(#revenuesTable) tr.revenue-daily-total td{background:linear-gradient(90deg,#294e60,#1a394f)!important;color:#ffe29a!important;border-top:2px solid #d3ae53!important;font-weight:900!important}
 #revenues .panel:has(#revenuesTable) .revenue-daily-caption{margin:0 0 9px;padding:9px 12px;border-right:3px solid #d3ae53;border-radius:8px;background:#102c44;color:#e9d58f;font-size:11px;font-weight:800}
 @media(max-width:900px){#revenues .panel:has(#revenuesTable) table{font-size:8px!important}#revenues .panel:has(#revenuesTable) th,#revenues .panel:has(#revenuesTable) td{padding:7px 2px!important}}
+
+#revenues .panel:has(#revenuesTable) .table-wrap{overflow-x:auto!important;overflow-y:hidden!important;border:1px solid #41677e!important;border-radius:12px!important;background:#0b1d31!important}
+#revenues .panel:has(#revenuesTable) table{width:100%!important;min-width:1500px!important;table-layout:fixed!important;border-collapse:collapse!important}
+#revenues .panel:has(#revenuesTable) th,#revenues .panel:has(#revenuesTable) td{padding:13px 5px!important;text-align:center!important;vertical-align:middle!important;white-space:normal!important;border-left:1px solid rgba(82,126,153,.45)!important}
+#revenues .panel:has(#revenuesTable) th{background:linear-gradient(180deg,#1d5065,#173a55)!important;color:#f5d477!important;font-size:12px!important;font-weight:800!important;line-height:1.45!important}
+#revenues .panel:has(#revenuesTable) td{color:#edf4fb!important;background:#102a43!important;font-size:12px!important;font-weight:600!important;line-height:1.5!important}
+#revenues .panel:has(#revenuesTable) th:first-child,#revenues .panel:has(#revenuesTable) td:first-child{width:13%!important}
+#revenues .panel:has(#revenuesTable) th:nth-child(12),#revenues .panel:has(#revenuesTable) td:nth-child(12),#revenues .panel:has(#revenuesTable) th:nth-child(13),#revenues .panel:has(#revenuesTable) td:nth-child(13){background:#26384a!important;color:#f3d98f!important}
+#revenues .panel:has(#revenuesTable) tr.revenue-daily-total td{background:linear-gradient(90deg,#294e60,#1a394f)!important;color:#ffe29a!important;border-top:2px solid #d3ae53!important;font-weight:900!important}
+@media(max-width:700px){#revenues .panel:has(#revenuesTable) table{min-width:1500px!important}#revenues .panel:has(#revenuesTable) th,#revenues .panel:has(#revenuesTable) td{padding:10px 4px!important;font-size:11px!important}}
 </style>
 <script id="grandio-revenue-daily-register-controller">(()=>{
  const cats=['نقدي','شبكة مدى','تحويل بنكي','غير مصنف','زيادة نقد','استرداد نقدي','استرداد تحويل','عجز نقد','عجز شبكة'];
@@ -6022,16 +6032,17 @@ if(!document.getElementById('grandio-payslip-name-picker-style')){const s=docume
   const panel=table.closest('.panel'),sourceRows=typeof revenueLedgerFilteredRows==='function'?revenueLedgerFilteredRows():[];
   const usableRows=sourceRows.filter(x=>!excludedCustody.has(String(x.category||''))&&!excludedCustody.has(revenueCategory(x)));
   const groups=new Map();usableRows.forEach(x=>{const date=String(x.date||'—'),category=x.category==='زيادة نقد'?'زيادة نقد':x.category==='زيادة شبكة'?'زيادة شبكة':revenueCategory(x),cat=category==='زيادة نقد'?'زيادة نقد':category==='زيادة شبكة'?'شبكة مدى':category,amount=Number(x.amount)||0;if(!groups.has(date))groups.set(date,Object.fromEntries(cats.map(c=>[c,0])));if(cats.includes(cat))groups.get(date)[cat]+=amount});
-  const heads=['اليوم والتاريخ','نقدي','شبكة مدى','تحويل بنكي','زيادة نقدي','استرداد نقدي','استرداد تحويل','عجز نقد','عجز شبكة','صافي قبل','صافي بعد'];
+  const heads=['اليوم والتاريخ','نقدي','شبكة مدى','تحويل بنكي','زيادة نقدي','استرداد نقدي','استرداد تحويل','عجز نقد','عجز شبكة','استرجاع نقدي','استرجاع تحويل','صافي قبل','صافي بعد'];
   table.querySelector('thead').innerHTML='<tr>'+heads.map(h=>'<th>'+h+'</th>').join('');
   let totals=Object.fromEntries(cats.map(c=>[c,0]));
   const calc=g=>g['نقدي']+g['شبكة مدى']+g['تحويل بنكي']+g['غير مصنف']+g['زيادة نقد']-g['استرداد نقدي']-g['استرداد تحويل']-g['عجز نقد']-g['عجز شبكة'];
-  const rows=[...groups.entries()].map(([date,g])=>{cats.forEach(c=>totals[c]+=g[c]);const net=calc(g);return '<tr class="revenue-daily-summary-row"><td><strong>'+esc(date)+'</strong><small style="display:block;color:#9bb7c8;margin-top:3px">الفندق مباشرة</small></td><td>'+fmt(g['نقدي'])+'</td><td>'+fmt(g['شبكة مدى'])+'</td><td>'+fmt(g['تحويل بنكي'])+'</td><td>'+fmt(g['زيادة نقد'])+'</td><td class="revenue-daily-negative">'+fmt(g['استرداد نقدي'])+'</td><td class="revenue-daily-negative">'+fmt(g['استرداد تحويل'])+'</td><td class="revenue-daily-negative">'+fmt(g['عجز نقد'])+'</td><td class="revenue-daily-negative">'+fmt(g['عجز شبكة'])+'</td><td class="revenue-daily-net">'+fmt(net)+'</td><td class="revenue-daily-net">'+fmt(net)+'</td></tr>'});
-  const netTotal=calc(totals);rows.push('<tr class="revenue-daily-total"><td>الإجمالي الكلي</td><td>'+fmt(totals['نقدي'])+'</td><td>'+fmt(totals['شبكة مدى'])+'</td><td>'+fmt(totals['تحويل بنكي'])+'</td><td>'+fmt(totals['زيادة نقد'])+'</td><td>'+fmt(totals['استرداد نقدي'])+'</td><td>'+fmt(totals['استرداد تحويل'])+'</td><td>'+fmt(totals['عجز نقد'])+'</td><td>'+fmt(totals['عجز شبكة'])+'</td><td>'+fmt(netTotal)+'</td><td>'+fmt(netTotal)+'</td></tr>');
+  const displayDate=value=>{const d=new Date(String(value)+'T12:00:00');return Number.isNaN(d.getTime())?String(value):new Intl.DateTimeFormat('ar-SA',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'}).format(d)};
+  const rows=[...groups.entries()].map(([date,g])=>{cats.forEach(c=>totals[c]+=g[c]);const net=calc(g),dateLabel=displayDate(date);return '<tr class="revenue-daily-summary-row"><td><strong>'+esc(dateLabel)+'</strong></td><td>'+fmt(g['نقدي'])+'</td><td>'+fmt(g['شبكة مدى'])+'</td><td>'+fmt(g['تحويل بنكي'])+'</td><td>'+fmt(g['زيادة نقد'])+'</td><td class="revenue-daily-negative">'+fmt(g['استرداد نقدي'])+'</td><td class="revenue-daily-negative">'+fmt(g['استرداد تحويل'])+'</td><td class="revenue-daily-negative">'+fmt(g['عجز نقد'])+'</td><td class="revenue-daily-negative">'+fmt(g['عجز شبكة'])+'</td><td>0.00 ر.س</td><td>0.00 ر.س</td><td class="revenue-daily-net">'+fmt(net)+'</td><td class="revenue-daily-net">'+fmt(net)+'</td></tr>'});
+  const netTotal=calc(totals);rows.push('<tr class="revenue-daily-total"><td>الإجمالي الكلي</td><td>'+fmt(totals['نقدي'])+'</td><td>'+fmt(totals['شبكة مدى'])+'</td><td>'+fmt(totals['تحويل بنكي'])+'</td><td>'+fmt(totals['زيادة نقد'])+'</td><td>'+fmt(totals['استرداد نقدي'])+'</td><td>'+fmt(totals['استرداد تحويل'])+'</td><td>'+fmt(totals['عجز نقد'])+'</td><td>'+fmt(totals['عجز شبكة'])+'</td><td>0.00 ر.س</td><td>0.00 ر.س</td><td>'+fmt(netTotal)+'</td><td>'+fmt(netTotal)+'</td></tr>');
   body.innerHTML=rows.join('');table.dataset.grandioDailyRegisterBuilt='1';
   if(panel&&!panel.querySelector('.revenue-daily-caption')){const cap=document.createElement('div');cap.className='revenue-daily-caption';cap.textContent='كشف الإيرادات اليومي المفصل · دون حركات العهدة';table.parentElement.insertBefore(cap,table)}
  }
- function init(){const old=window.renderRevenues;if(typeof old==='function'){window.renderRevenues=function(){const table=document.getElementById('revenuesTable');if(table)table.dataset.grandioDailyRegisterBuilt='0';const result=old.apply(this,arguments);setTimeout(build,0);return result}}setTimeout(build,0);const observer=new MutationObserver(()=>{const table=document.getElementById('revenuesTable');if(table&&table.dataset.grandioDailyRegisterBuilt!=='1')setTimeout(build,0)});const body=document.getElementById('revenuesTable');if(body)observer.observe(body,{childList:true,subtree:true})}
+ function init(){const old=window.renderRevenues;if(typeof old==='function'){window.renderRevenues=function(){const body=document.getElementById('revenuesTable'),table=body?.closest('table');if(table)table.dataset.grandioDailyRegisterBuilt='0';const result=old.apply(this,arguments);setTimeout(build,0);return result}}setTimeout(build,0);const observer=new MutationObserver(()=>{const table=document.getElementById('revenuesTable');if(table&&table.dataset.grandioDailyRegisterBuilt!=='1')setTimeout(build,0)});const body=document.getElementById('revenuesTable');if(body)observer.observe(body,{childList:true,subtree:true})}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
 })();</script>
 
@@ -6189,3 +6200,28 @@ if(!document.getElementById('grandio-payslip-name-picker-style')){const s=docume
 })();
 </script>
 <style id="grandio-revenue-row-delete-visibility">.revenue-date-action{display:flex;align-items:center;justify-content:space-between;gap:7px;min-width:155px;white-space:nowrap}.revenue-row-delete{padding:5px 8px!important;min-width:max-content;white-space:nowrap}.revenue-date-action .hint{font-size:10px}@media(max-width:760px){.revenue-date-action{align-items:flex-start;flex-direction:column;min-width:120px;gap:4px}}</style>
+
+<script id="grandio-revenue-daily-register-final-hook">(()=>{
+ const cats=['نقدي','شبكة مدى','تحويل بنكي','غير مصنف','زيادة نقد','استرداد نقدي','استرداد تحويل','عجز نقد','عجز شبكة'];
+ const excludedCustody=new Set(['صرف عهدة','استرجاع عهدة نقدي','استرجاع عهدة تحويل']);
+ const fmt=n=>new Intl.NumberFormat('ar-SA',{minimumFractionDigits:2,maximumFractionDigits:2}).format(n)+' ر.س';
+ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ function build(){
+  const body=document.getElementById('revenuesTable'),table=body?.closest('table');
+  if(!body||!table||table.dataset.grandioDailyRegisterBuilt==='1')return;
+  const panel=table.closest('.panel'),sourceRows=typeof revenueLedgerFilteredRows==='function'?revenueLedgerFilteredRows():[];
+  const usableRows=sourceRows.filter(x=>!excludedCustody.has(String(x.category||''))&&!excludedCustody.has(revenueCategory(x)));
+  const groups=new Map();usableRows.forEach(x=>{const date=String(x.date||'—'),category=x.category==='زيادة نقد'?'زيادة نقد':x.category==='زيادة شبكة'?'زيادة شبكة':revenueCategory(x),cat=category==='زيادة نقد'?'زيادة نقد':category==='زيادة شبكة'?'شبكة مدى':category,amount=Number(x.amount)||0;if(!groups.has(date))groups.set(date,Object.fromEntries(cats.map(c=>[c,0])));if(cats.includes(cat))groups.get(date)[cat]+=amount});
+  const heads=['اليوم والتاريخ','نقدي','شبكة مدى','تحويل بنكي','زيادة نقدي','استرداد نقدي','استرداد تحويل','عجز نقد','عجز شبكة','استرجاع نقدي','استرجاع تحويل','صافي قبل','صافي بعد'];
+  table.querySelector('thead').innerHTML='<tr>'+heads.map(h=>'<th>'+h+'</th>').join('');
+  let totals=Object.fromEntries(cats.map(c=>[c,0]));
+  const calc=g=>g['نقدي']+g['شبكة مدى']+g['تحويل بنكي']+g['غير مصنف']+g['زيادة نقد']-g['استرداد نقدي']-g['استرداد تحويل']-g['عجز نقد']-g['عجز شبكة'];
+  const displayDate=value=>{const d=new Date(String(value)+'T12:00:00');return Number.isNaN(d.getTime())?String(value):new Intl.DateTimeFormat('ar-SA',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'}).format(d)};
+  const rows=[...groups.entries()].map(([date,g])=>{cats.forEach(c=>totals[c]+=g[c]);const net=calc(g),dateLabel=displayDate(date);return '<tr class="revenue-daily-summary-row"><td><strong>'+esc(dateLabel)+'</strong></td><td>'+fmt(g['نقدي'])+'</td><td>'+fmt(g['شبكة مدى'])+'</td><td>'+fmt(g['تحويل بنكي'])+'</td><td>'+fmt(g['زيادة نقد'])+'</td><td class="revenue-daily-negative">'+fmt(g['استرداد نقدي'])+'</td><td class="revenue-daily-negative">'+fmt(g['استرداد تحويل'])+'</td><td class="revenue-daily-negative">'+fmt(g['عجز نقد'])+'</td><td class="revenue-daily-negative">'+fmt(g['عجز شبكة'])+'</td><td>0.00 ر.س</td><td>0.00 ر.س</td><td class="revenue-daily-net">'+fmt(net)+'</td><td class="revenue-daily-net">'+fmt(net)+'</td></tr>'});
+  const netTotal=calc(totals);rows.push('<tr class="revenue-daily-total"><td>الإجمالي الكلي</td><td>'+fmt(totals['نقدي'])+'</td><td>'+fmt(totals['شبكة مدى'])+'</td><td>'+fmt(totals['تحويل بنكي'])+'</td><td>'+fmt(totals['زيادة نقد'])+'</td><td>'+fmt(totals['استرداد نقدي'])+'</td><td>'+fmt(totals['استرداد تحويل'])+'</td><td>'+fmt(totals['عجز نقد'])+'</td><td>'+fmt(totals['عجز شبكة'])+'</td><td>0.00 ر.س</td><td>0.00 ر.س</td><td>'+fmt(netTotal)+'</td><td>'+fmt(netTotal)+'</td></tr>');
+  body.innerHTML=rows.join('');table.dataset.grandioDailyRegisterBuilt='1';
+  if(panel&&!panel.querySelector('.revenue-daily-caption')){const cap=document.createElement('div');cap.className='revenue-daily-caption';cap.textContent='كشف الإيرادات اليومي المفصل · دون حركات العهدة';table.parentElement.insertBefore(cap,table)}
+ }
+ function init(){const old=window.renderRevenues;if(typeof old==='function'){window.renderRevenues=function(){const body=document.getElementById('revenuesTable'),table=body?.closest('table');if(table)table.dataset.grandioDailyRegisterBuilt='0';const result=old.apply(this,arguments);setTimeout(build,0);return result}}setTimeout(build,0);const observer=new MutationObserver(()=>{const table=document.getElementById('revenuesTable');if(table&&table.dataset.grandioDailyRegisterBuilt!=='1')setTimeout(build,0)});const body=document.getElementById('revenuesTable');if(body)observer.observe(body,{childList:true,subtree:true})}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();
+})();</script>
