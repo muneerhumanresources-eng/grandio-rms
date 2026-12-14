@@ -6607,3 +6607,44 @@ if(!document.getElementById('grandio-payslip-name-picker-style')){const s=docume
  body.grandio-print-advance-statement #grandioAdvanceStatementResults .ga-title-actions,body.grandio-print-advance-statement #grandioAdvanceStatementResults .ga-no-print{display:none!important}
 }
 </style>
+
+
+<script id="grandio-advance-isolated-print-v11">
+(()=>{
+ const original=window.grandioPrintAdvanceStatement;
+ window.grandioPrintAdvanceStatement=()=>{
+  const target=document.getElementById('grandioAdvanceStatementResults');
+  if(!target||target.hidden||!target.innerHTML.trim()){
+   if(typeof window.toast==='function')window.toast('اعرض كشف الموظف أولًا قبل الطباعة');
+   return;
+  }
+  document.getElementById('grandio-advance-print-frame-v11')?.remove();
+  const frame=document.createElement('iframe');
+  frame.id='grandio-advance-print-frame-v11';
+  frame.title='معاينة طباعة كشف السلف الفردي';
+  frame.setAttribute('aria-hidden','true');
+  frame.style.cssText='position:fixed;left:-12000px;top:0;width:1200px;height:900px;border:0;z-index:-1';
+  document.body.appendChild(frame);
+  const win=frame.contentWindow,doc=frame.contentDocument;
+  doc.open();
+  doc.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>كشف السلف والأقساط حسب الموظف</title></head><body></body></html>');
+  doc.close();
+  doc.body.className='grandio-print-advance-statement';
+  // Reuse the app's CSS so the cloned report keeps its official visual design.
+  document.querySelectorAll('style').forEach(node=>doc.head.appendChild(node.cloneNode(true)));
+  const clone=target.cloneNode(true);
+  clone.hidden=false;
+  clone.removeAttribute('hidden');
+  doc.body.appendChild(clone);
+  const isolated=doc.createElement('style');
+  isolated.id='grandio-advance-print-isolation-v11';
+  isolated.textContent='@page{size:A4 landscape;margin:8mm}html,body{margin:0!important;padding:0!important;background:#fff!important}body.grandio-print-advance-statement{direction:rtl!important;width:auto!important;min-height:0!important}body.grandio-print-advance-statement>*{visibility:hidden!important}body.grandio-print-advance-statement #grandioAdvanceStatementResults,body.grandio-print-advance-statement #grandioAdvanceStatementResults *{visibility:visible!important}body.grandio-print-advance-statement #grandioAdvanceStatementResults{display:block!important;position:static!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;overflow:visible!important;transform:none!important;background:#fff!important;color:#1b3046!important}body.grandio-print-advance-statement #grandioAdvanceStatementResults .ga-title-actions,body.grandio-print-advance-statement #grandioAdvanceStatementResults .ga-no-print{display:none!important}';
+  doc.head.appendChild(isolated);
+  const cleanup=()=>{try{frame.remove()}catch(e){}};
+  win.addEventListener('afterprint',cleanup,{once:true});
+  // Fallback cleanup for browsers that do not dispatch afterprint on a frame.
+  setTimeout(cleanup,180000);
+  setTimeout(()=>{try{win.focus();win.print()}catch(e){if(typeof window.toast==='function')window.toast('تعذرت معاينة الطباعة؛ حاول مرة أخرى')}} ,350);
+ };
+})();
+</script>
