@@ -6648,3 +6648,102 @@ if(!document.getElementById('grandio-payslip-name-picker-style')){const s=docume
  };
 })();
 </script>
+
+
+<script id="grandio-insurance-report-v12">
+(()=>{
+ window.hrPrintInsurance=()=>{
+  const area=document.getElementById('hrInsuranceReport');
+  if(!area){if(typeof window.toast==='function')window.toast('افتح كشف التأمينات أولًا');return}
+  document.getElementById('grandio-insurance-print-frame-v12')?.remove();
+  const frame=document.createElement('iframe');
+  frame.id='grandio-insurance-print-frame-v12';
+  frame.title='معاينة كشف التأمينات الشهرية';
+  frame.setAttribute('aria-hidden','true');
+  frame.style.cssText='position:fixed;left:-12000px;top:0;width:1200px;height:900px;border:0;z-index:-1';
+  document.body.appendChild(frame);
+  const win=frame.contentWindow,doc=frame.contentDocument;
+  doc.open();
+  doc.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>كشف التأمينات الاجتماعية الشهري</title></head><body></body></html>');
+  doc.close();
+  const style=doc.createElement('style');
+  style.textContent=`
+   *{box-sizing:border-box}
+   @page{size:A4 landscape;margin:9mm}
+   html,body{margin:0;background:#fff;color:#1c2b3b;font-family:Tahoma,Arial,sans-serif;font-size:10pt;-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+   .insurance-sheet{direction:rtl;width:100%;margin:0 auto;color:#1c2b3b}
+   .report-head{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #b58e49;padding:0 0 4mm;margin:0 0 5mm;break-after:avoid;page-break-after:avoid}
+   .brand{display:flex;align-items:center;gap:3mm}.mark{width:14mm;height:14mm;border-radius:3mm;background:#18364f;color:#e5c26e;display:grid;place-items:center;font-weight:900;font-size:18pt;border:1px solid #b58e49}
+   .eyebrow{font-size:8pt;font-weight:800;color:#ad8744;letter-spacing:.3px}.report-title{font-size:19pt;line-height:1.35;margin:1mm 0;color:#16324b}.subtitle{font-size:8.5pt;color:#647386}
+   .report-code{text-align:left;color:#647386;font-size:8pt;line-height:1.8}.report-code b{color:#21364b}
+   .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3mm;margin:0 0 4mm}.meta-card{border:1px solid #dce3e9;border-radius:2mm;background:#f8fafc;padding:2.5mm 3mm}.meta-card small,.kpi small{display:block;font-size:7.5pt;color:#738294;margin-bottom:1.4mm}.meta-card b{font-size:9.5pt;color:#21364b}
+   .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3mm;margin:0 0 5mm}.kpi{border:1px solid #dce3e9;border-top:1mm solid #b58e49;border-radius:2mm;background:#fbfcfd;padding:2.5mm 3mm;break-inside:avoid;page-break-inside:avoid}.kpi b{display:block;font-size:13pt;color:#173652}.kpi small{margin-bottom:1.2mm}
+   .insurance-table{width:100%!important;min-width:0!important;border-collapse:collapse!important;table-layout:fixed!important;font-size:8pt!important;border:1px solid #dce3e9!important}
+   .insurance-table thead{display:table-header-group!important}.insurance-table tr{break-inside:avoid!important;page-break-inside:avoid!important}
+   .insurance-table th,.insurance-table td{border:1px solid #dce3e9!important;padding:2.2mm 1.4mm!important;text-align:center!important;vertical-align:middle!important;white-space:normal!important;overflow-wrap:anywhere!important;color:#263b50!important;font-size:8pt!important}
+   .insurance-table th{background:#18364f!important;color:#f4dfae!important;font-weight:700!important}
+   .insurance-table tbody tr:nth-child(even){background:#f8fafc!important}.insurance-table td:first-child{text-align:right!important;font-weight:700!important}.insurance-table .insurance-total-row td{background:#edf2f5!important;color:#16344e!important;font-weight:800!important;border-top:2px solid #b38a43!important}
+   .summary{display:none!important}
+   .note{margin-top:4mm;padding:2.5mm 3mm;border-right:1mm solid #b58e49;background:#fbf8f0;color:#647386;font-size:7.5pt;line-height:1.65}
+   .signatures{display:grid;grid-template-columns:repeat(3,1fr);gap:7mm;margin-top:8mm;break-inside:avoid;page-break-inside:avoid}.sig{text-align:center;color:#526679;font-size:8pt}.sig:before{content:'';display:block;border-top:1px solid #aeb8c2;margin:0 5mm 2mm}
+   .footer{display:flex;justify-content:space-between;margin-top:5mm;padding-top:2mm;border-top:1px solid #e2e7ec;color:#8592a0;font-size:7pt}
+   @media print{button,input,select,.hr-actions{display:none!important}}
+  `;
+  doc.head.appendChild(style);
+  const sheet=doc.createElement('main');sheet.className='insurance-sheet';
+  const toolbar=area.querySelector('.hr-attendance-toolbar');
+  const month=document.getElementById('hrInsuranceMonth')?.value||window.hrInsuranceSelectedMonth||'';
+  const hotel=toolbar?.querySelector('span b')?.textContent?.trim()||'—';
+  const notRegistered=(toolbar?.querySelectorAll('span b')?.[1]?.textContent||'0').trim();
+  const topKpis=area.parentElement?.querySelector('.hr-kpis');
+  const kpiValues=[...(topKpis?.querySelectorAll('.hr-kpi')||[])].map(k=>k.querySelector('strong')?.textContent?.trim()||'0');
+  const registered=kpiValues[0]||'0',wage=kpiValues[1]||'0',employeeDed=kpiValues[2]||'0',employerShare=kpiValues[3]||'0';
+  const monthNames=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  const periodLabel=month&&/^\d{4}-\d{2}$/.test(month)?(monthNames[Number(month.slice(5,7))-1]||month.slice(5,7))+' '+month.slice(0,4):(month||'—');
+  const localDateText=typeof window.localDate==='function'?window.localDate():(new Date()).toISOString().slice(0,10);
+  const head=doc.createElement('header');head.className='report-head';
+  const brand=doc.createElement('div');brand.className='brand';
+  const mark=doc.createElement('div');mark.className='mark';mark.textContent='G';
+  const titlebox=doc.createElement('div');
+  const eyebrow=doc.createElement('div');eyebrow.className='eyebrow';eyebrow.textContent='GRANDIO · الموارد البشرية';
+  const title=doc.createElement('h1');title.className='report-title';title.textContent='كشف التأمينات الاجتماعية الشهري';
+  const subtitle=doc.createElement('div');subtitle.className='subtitle';subtitle.textContent='بيان الأجر الخاضع والاستقطاعات وحصة جهة العمل';
+  titlebox.append(eyebrow,title,subtitle);brand.append(mark,titlebox);
+  const code=doc.createElement('div');code.className='report-code';
+  const codeTop=doc.createElement('div');codeTop.textContent='كشف داخلي رسمي';
+  const codeHotel=doc.createElement('div');codeHotel.textContent='الفندق: '+hotel;
+  const codePeriod=doc.createElement('div');codePeriod.appendChild(doc.createTextNode('رقم الكشف: '));const periodCode=doc.createElement('b');periodCode.dir='ltr';periodCode.textContent='INS-'+(month||'').replace(/[^0-9-]/g,'');codePeriod.appendChild(periodCode);
+  code.append(codeTop,codeHotel,codePeriod);head.append(brand,code);sheet.appendChild(head);
+  const meta=doc.createElement('section');meta.className='meta';
+  const addMeta=(label,value)=>{const card=doc.createElement('div');card.className='meta-card';const small=doc.createElement('small');small.textContent=label;const bold=doc.createElement('b');bold.textContent=value;card.append(small,bold);meta.appendChild(card)};
+  addMeta('الفترة',periodLabel);addMeta('الفندق',hotel);addMeta('عدد الموظفين المسجلين',registered+' موظف');addMeta('غير المسجلين',notRegistered+' موظف');sheet.appendChild(meta);
+  const kpis=doc.createElement('section');kpis.className='kpis';
+  const totalContrib=(area.querySelector('.hr-report-cards .hr-report-card:nth-child(3) span')?.textContent||'').replace(/\s*ر\.س\s*/g,'').trim()||'—';
+  [['إجمالي الأجر الخاضع',wage],['إجمالي خصم الموظفين',employeeDed],['إجمالي حصة جهة العمل',employerShare],['إجمالي الاشتراكات',totalContrib]].forEach(([label,value])=>{const card=doc.createElement('div');card.className='kpi';const small=doc.createElement('small');small.textContent=label;const bold=doc.createElement('b');bold.textContent=value+' ر.س';card.append(small,bold);kpis.appendChild(card)});
+  sheet.appendChild(kpis);
+  const sourceTable=area.querySelector('table.hr-table');
+  if(sourceTable){
+   const table=sourceTable.cloneNode(true);table.className='insurance-table';table.querySelectorAll('[style]').forEach(el=>el.removeAttribute('style'));
+   const dataRows=[...table.querySelectorAll('tbody tr')].filter(row=>!row.querySelector('.hr-empty'));
+   if(dataRows.length){
+    const sumCol=index=>dataRows.reduce((sum,row)=>{const raw=row.cells[index]?.textContent||'';const parsed=Number(raw.replace(/,/g,'').replace(/[^0-9.-]/g,''));return sum+(Number.isFinite(parsed)?parsed:0)},0);
+    const money=value=>new Intl.NumberFormat('en-US',{minimumFractionDigits:2,maximumFractionDigits:2}).format(value);
+    const total=document.createElement('tr');total.className='insurance-total-row';
+    const addCell=(text,span=1)=>{const td=document.createElement('td');td.textContent=text;if(span>1)td.colSpan=span;total.appendChild(td)};
+    addCell('الإجمالي',2);addCell(money(sumCol(2)));addCell('—');addCell(money(sumCol(4)));addCell('—');addCell(money(sumCol(6)));addCell(money(sumCol(7)));
+    table.querySelector('tbody')?.appendChild(total);
+   }
+   sheet.appendChild(table)
+  }
+  const note=doc.createElement('div');note.className='note';note.textContent='ملاحظة: النسب والأجر الخاضع معروضان وفق بيانات ملف الموظف ومسير الرواتب للفترة المحددة. حصة جهة العمل مفصولة عن خصم الموظف ولا تُخصم من صافي راتبه. هذا كشف داخلي للمراجعة ولا يُرسل تلقائيًا إلى منصة خارجية.';sheet.appendChild(note);
+  const signatures=doc.createElement('section');signatures.className='signatures';
+  ['إعداد الموارد البشرية','مراجعة الإدارة المالية','اعتماد المدير المسؤول'].forEach(label=>{const div=doc.createElement('div');div.className='sig';div.textContent=label;signatures.appendChild(div)});sheet.appendChild(signatures);
+  const footer=doc.createElement('footer');footer.className='footer';const left=doc.createElement('span');left.textContent='GRANDIO — كشف داخلي للاستخدام الإداري';const right=doc.createElement('span');right.textContent='تاريخ الإعداد: '+localDateText;footer.append(left,right);sheet.appendChild(footer);
+  doc.body.appendChild(sheet);
+  const cleanup=()=>{try{frame.remove()}catch(e){}};
+  win.addEventListener('afterprint',cleanup,{once:true});
+  setTimeout(cleanup,180000);
+  setTimeout(()=>{try{win.focus();win.print()}catch(e){if(typeof window.toast==='function')window.toast('تعذرت معاينة الطباعة؛ حاول مرة أخرى')}},350);
+ };
+})();
+</script>
