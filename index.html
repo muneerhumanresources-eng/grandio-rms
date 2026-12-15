@@ -6889,7 +6889,7 @@ if(!document.getElementById('grandio-payslip-name-picker-style')){const s=docume
 <script id="grandio-reservation-firebase-sync-v19">
 (()=>{
  'use strict';
- const OFFICIAL_UID='9sAFAwILohR5wZirTGoyjJ6k56J3';
+ const OFFICIAL_UID='9SAFAWILohR5WZirTGOyjJ6k56J3';
  const RECEPTION_UID='rpaiwT6UZnaC0AepZrivPLKFOW03';
  const ROOT='grandio/reservationSync/v1';
  const SPEC=[
@@ -6964,9 +6964,12 @@ if(!document.getElementById('grandio-payslip-name-picker-style')){const s=docume
  }
  async function initializeFromOfficialDevice(){
   if(authUid!==OFFICIAL_UID||!rootRef){setStatus('التهيئة متاحة من الجهاز الرسمي المصرح به فقط.','error');return}
-  if(!confirm('قبل التهيئة، نزّل نسخة احتياطية من الجهاز الرسمي. سيتم نسخ الفنادق (الاسم والسعة) والحجوزات والدفعات والفواتير وسجلها إلى مسار مستقل في Firebase. لن تتغير النسخة الاحتياطية الكاملة. هل تريد المتابعة؟'))return;
+  const localHotelCount=Array.isArray(db?.branches)?db.branches.length:0,localBookingCount=Array.isArray(db?.hotelReservations)?db.hotelReservations.length:0;if(!confirm(`قبل التهيئة، نزّل نسخة احتياطية من الجهاز الرسمي. ستُنقل الفنادق: ${localHotelCount}، والحجوزات الحالية: ${localBookingCount} إلى مسار مستقل. لن تتغير النسخ الكاملة. هل تريد المتابعة؟`))return;
   const btn=$('grandioReservationSyncInit');if(btn)btn.disabled=true;setStatus('جارٍ رفع البيانات الحالية من الجهاز الرسمي…','busy');
   try{
+   const priorMeta=await rootRef.child('meta').once('value'),priorData=await rootRef.child('data').once('value');
+   if(priorMeta.val()?.initialized===true){setStatus('مسار الحجوزات مهيأ مسبقًا؛ لم تتم الكتابة فوق أي بيانات.','error');return}
+   const priorDataValue=priorData.val();if(priorData.exists()&&priorDataValue&&Object.keys(priorDataValue).length){setStatus('توجد بيانات حجوزات سحابية مسبقًا دون علامة تهيئة؛ أوقفنا الرفع لحمايتها.','error');return}
    const payload=localCollections(),cloudPayload=remoteShape(payload);
    await rootRef.child('data').set(cloudPayload);
    await rootRef.child('meta').set({initialized:true,initializedAt:new Date().toISOString(),initializedBy:OFFICIAL_UID,schemaVersion:1});
