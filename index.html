@@ -1468,7 +1468,7 @@ function showWelcome(){pendingAuthMode=pendingAuthMode||'login';$('accountAdminM
 	function claimTabLock(){try{const now=Date.now(),raw=localStorage.getItem(TAB_LOCK_KEY);let current=null;try{current=raw?JSON.parse(raw):null}catch(_){}if(current&&current.id!==TAB_LOCK_ID&&now-Number(current.at||0)<TAB_LOCK_TTL){tabConflict=true;toast('النظام مفتوح في تبويب آخر؛ تم تعطيل الحفظ هنا. أغلق التبويب الآخر ثم حدّث الصفحة.');return false}localStorage.setItem(TAB_LOCK_KEY,JSON.stringify({id:TAB_LOCK_ID,at:now}));tabLockOwned=true;tabConflict=false;clearInterval(tabLockTimer);tabLockTimer=setInterval(()=>{if(tabLockOwned)try{localStorage.setItem(TAB_LOCK_KEY,JSON.stringify({id:TAB_LOCK_ID,at:Date.now()}))}catch(_){}},8000);return true}catch(e){tabConflict=false;return true}}
 	function releaseTabLock(){clearInterval(tabLockTimer);tabLockTimer=null;if(!tabLockOwned)return;try{const current=JSON.parse(localStorage.getItem(TAB_LOCK_KEY)||'null');if(current?.id===TAB_LOCK_ID)localStorage.removeItem(TAB_LOCK_KEY)}catch(_){}tabLockOwned=false}
 	function lockApp(auto=false){if(!authCurrent)return;if(appStarted)saveNow();clearAutoLockTimer();try{sessionStorage.removeItem(AUTH_SESSION_KEY)}catch(_){}authCurrent=null;$('authUserBadge').textContent='النظام مقفل';$('authAdminButton').style.display='none';$('authPasswordButton').style.display='none';$('lockButton').style.display='none';pendingAuthMode='login';showAuthMode('login');authError('authLoginError',auto?'تم قفل النظام تلقائيًا بعد فترة خمول. أدخل كلمة المرور للمتابعة.':'تم قفل النظام. أدخل كلمة المرور للمتابعة.')}
-	function unlockApp(){if(!authCurrent)return;claimTabLock();applyRolePermissions();if(authCurrent.branchId&&authCurrent.branchId!=='*')localStorage.setItem(BRANCH_SCOPE_KEY,authCurrent.branchId);$('authGate').hidden=true;$('authGate').style.setProperty('display','none','important');$('authUserBadge').textContent=authRoleName(authCurrent.role);$('authAdminButton').style.display=authCurrent.role==='superadmin'?'':'none';$('authPasswordButton').style.display='';$('lockButton').style.display='';armAutoLock();const openReceptionReservations=()=>{if(authCurrent?.role!=='reservations')return;try{showView('hotelReservations');if(typeof window.hotelReservationPage==='function')window.hotelReservationPage('list')}catch(error){console.error('تعذر فتح قائمة حجوزات الاستقبال',error)}};if(!appStarted){appStarted=true;const boot=init();if(authCurrent.role==='reservations')Promise.resolve(boot).then(openReceptionReservations,openReceptionReservations)}else if(authCurrent.role==='reservations'){setTimeout(openReceptionReservations,0)}scheduleGrandioAutoBackup()}
+	function unlockApp(){if(!authCurrent)return;claimTabLock();applyRolePermissions();if(authCurrent.branchId&&authCurrent.branchId!=='*')localStorage.setItem(BRANCH_SCOPE_KEY,authCurrent.branchId);$('authGate').hidden=true;$('authGate').style.setProperty('display','none','important');$('authUserBadge').textContent=authRoleName(authCurrent.role);$('authAdminButton').style.display=authCurrent.role==='superadmin'?'':'none';$('authPasswordButton').style.display='';$('lockButton').style.display='';armAutoLock();const openReceptionReservations=()=>{if(authCurrent?.role!=='reservations')return;try{showView('hotelReservations');if(typeof window.hotelReservationPage==='function')window.hotelReservationPage('list')}catch(error){console.error('تعذر فتح قائمة حجوزات الاستقبال',error)}};if(!appStarted){appStarted=true;const boot=init();if(authCurrent.role==='reservations')Promise.resolve(boot).then(openReceptionReservations,openReceptionReservations)}else if(authCurrent.role==='reservations'){setTimeout(openReceptionReservations,0)}if(authCurrent.role!=='reservations')scheduleGrandioAutoBackup()}
 async function setupAuth(e){e.preventDefault();authError('authSetupError','');const pairs=[['superadmin','setupSuperPassword','setupSuperConfirm'],['manager','setupManagerPassword','setupManagerConfirm'],['supervisor','setupSupervisorPassword','setupSupervisorConfirm']];for(const [role,a,b] of pairs){if($(a).value.length<8){authError('authSetupError','استخدم كلمة مرور من 8 أحرف على الأقل لكل حساب.');$(a).focus();return}if($(a).value!==$(b).value){authError('authSetupError','كلمتا المرور والتأكيد غير متطابقتين لحساب '+authRoleName(role));$(b).focus();return}}try{const users=[];for(const x of pairs)users.push(await makeAuthRecord(AUTH_ROLES.find(r=>r.id===x[0]),$(x[1]).value));localStorage.setItem(AUTH_KEY,JSON.stringify(users));$('authUsername').value='manager';$('authSetupForm')?.reset();showAuthMode('login');authError('authLoginError','تم إعداد الحسابات. أدخل كلمة مرور المدير العام للدخول.')}catch(err){authError('authSetupError',err.message||'تعذر حفظ إعداد الحسابات في هذا المتصفح.')}}
 async function login(e){e.preventDefault();authError('authLoginError','');try{const id=$('authUsername').value,user=authUsers().find(x=>x.id===id);if(!user){authError('authLoginError','اسم المستخدم غير موجود.');return}const test=await deriveAuthHash($('authPassword').value,user.salt);let diff=test.length^String(user.hash||'').length;for(let i=0;i<Math.max(test.length,String(user.hash||'').length);i++)diff|=(test.charCodeAt(i)||0)^(String(user.hash||'').charCodeAt(i)||0);if(diff){authError('authLoginError','كلمة المرور غير صحيحة.');$('authPassword').focus();return}const recoveryDeviceId=localStorage.getItem('GRANDIO_DEVICE_ID_V1'),recoveryDevices=Array.isArray(db?.approvedDevices)?db.approvedDevices.filter(x=>String(x.deviceId)===String(recoveryDeviceId)):[],recoveryDevice=recoveryDevices.find(x=>['suspended','blocked'].includes(x.status))||recoveryDevices[0]||null,isSuperAdmin=user.role==='superadmin',isSuperAdminRecovery=isSuperAdmin&&['suspended','blocked'].includes(recoveryDevice?.status),recoveryUntil=Date.now()+120000;authCurrent=user;window.grandioSuperAdminRecoveryUntil=isSuperAdmin?recoveryUntil:0;if(isSuperAdminRecovery)toast('تم فتح نافذة إنقاذ للسوبر أدمن لمدة دقيقتين لإعادة تفعيل الجهاز');sessionStorage.setItem(AUTH_SESSION_KEY,JSON.stringify({id:user.id,at:Date.now()}));unlockApp();try{if(typeof window.grandioRegisterCurrentDevice==='function')window.grandioRegisterCurrentDevice();if(typeof window.grandioRefreshDeviceApproval==='function'){const refresh=window.grandioRefreshDeviceApproval(true);if(isSuperAdmin)Promise.resolve(refresh).then(device=>{if(!isSuperAdminRecovery&&['suspended','blocked'].includes(device?.status)&&Date.now()<recoveryUntil){toast('الجهاز موقوف في Firebase؛ لديك دقيقتان للدخول إلى لوحة السوبر أدمن وإعادة تفعيله');setTimeout(()=>{try{showView('superadmin');renderSuperAdmin()}catch(_){}},80)}}).catch(()=>{})}}catch(_){}if(isSuperAdminRecovery){setTimeout(()=>{try{showView('superadmin');renderSuperAdmin()}catch(_){}} ,80)}}catch(err){authError('authLoginError',err.message||'تعذر التحقق من كلمة المرور.')}}
 	function logout(){if(!authCurrent)return;if(appStarted)saveNow();clearAutoLockTimer();releaseTabLock();try{sessionStorage.removeItem(AUTH_SESSION_KEY)}catch(_){}authCurrent=null;$('authUserBadge').textContent='غير مسجل الدخول';$('authAdminButton').style.display='none';$('authPasswordButton').style.display='none';$('lockButton').style.display='none';pendingAuthMode='login';showAuthMode('login')}
@@ -1497,7 +1497,7 @@ function readDb(){try{const raw=localStorage.getItem(APP_KEY);if(!raw)return new
 	const STORAGE_SOFT_LIMIT_BYTES=4.5*1024*1024;
 	function storageBytes(value){return new Blob([String(value||'')]).size}
 function grandioCoreRecordCount(x){if(!x||typeof x!=='object')return 0;const keys=['branches','cafes','sales','revenues','expenses','abuAmmarExpenses','utilityBills','closings','monthlyClosings','custodies','custodySettlements','customers','salePayments','catalog','audit','hotelReservations','hotelReservationPayments','hotelReservationAudit','hotelRoomTypes','hotelReservationInvoices'];return keys.reduce((n,k)=>n+(Array.isArray(x[k])?x[k].length:0),0)}
-	function persist(){try{db.backupMeta={...(db.backupMeta||{}),lastSavedAt:new Date().toISOString()};const candidate={...db,format:BACKUP_FORMAT,schemaVersion:9},serialized=JSON.stringify(candidate),bytes=storageBytes(serialized);if(bytes>STORAGE_SOFT_LIMIT_BYTES){storageReady=false;setStorageStatus(bytes);toast(`تعذر الحفظ: حجم بيانات النظام ${(bytes/1048576).toFixed(2)} ميجابايت، والحد الوقائي 4.50 ميجابايت. صدّر نسخة احتياطية وأزل المرفقات الكبيرة قبل المتابعة.`);return false}try{const oldRaw=localStorage.getItem(APP_KEY);if(oldRaw){const oldDb=JSON.parse(oldRaw),oldCount=grandioCoreRecordCount(oldDb),newCount=grandioCoreRecordCount(candidate);if(oldDb&&oldDb.format===BACKUP_FORMAT&&oldCount>0&&newCount===0){storageReady=false;setStorageStatus(bytes);toast('تم منع الحفظ: النسخة الحالية تبدو فارغة مقارنة بالبيانات المحفوظة. لم يتم استبدال أي سجل.');return false}}}catch(e){console.warn('تعذر فحص حماية الاستبدال الفارغ',e)}db.format=BACKUP_FORMAT;db.schemaVersion=9;durablePut(serialized);localStorage.setItem(APP_KEY,serialized);lastSavedAt=new Date().toISOString();storageReady=true;setStorageStatus(bytes);if(typeof window.grandioAutoFirebaseSchedule==='function'){try{window.grandioAutoFirebaseSchedule()}catch(_){}}return true}catch(e){storageReady=false;setStorageStatus();toast('تعذر الحفظ المحلي؛ قد تكون مساحة المتصفح ممتلئة. صدّر نسخة احتياطية ولا تغلق الصفحة قبل معالجة المشكلة.');return false}}
+	function persist(){try{db.backupMeta={...(db.backupMeta||{}),lastSavedAt:new Date().toISOString()};const candidate={...db,format:BACKUP_FORMAT,schemaVersion:9},serialized=JSON.stringify(candidate),bytes=storageBytes(serialized);if(bytes>STORAGE_SOFT_LIMIT_BYTES){storageReady=false;setStorageStatus(bytes);toast(`تعذر الحفظ: حجم بيانات النظام ${(bytes/1048576).toFixed(2)} ميجابايت، والحد الوقائي 4.50 ميجابايت. صدّر نسخة احتياطية وأزل المرفقات الكبيرة قبل المتابعة.`);return false}try{const oldRaw=localStorage.getItem(APP_KEY);if(oldRaw){const oldDb=JSON.parse(oldRaw),oldCount=grandioCoreRecordCount(oldDb),newCount=grandioCoreRecordCount(candidate);if(oldDb&&oldDb.format===BACKUP_FORMAT&&oldCount>0&&newCount===0){storageReady=false;setStorageStatus(bytes);toast('تم منع الحفظ: النسخة الحالية تبدو فارغة مقارنة بالبيانات المحفوظة. لم يتم استبدال أي سجل.');return false}}}catch(e){console.warn('تعذر فحص حماية الاستبدال الفارغ',e)}db.format=BACKUP_FORMAT;db.schemaVersion=9;durablePut(serialized);localStorage.setItem(APP_KEY,serialized);lastSavedAt=new Date().toISOString();storageReady=true;setStorageStatus(bytes);if(authCurrent?.role!=='reservations'&&typeof window.grandioAutoFirebaseSchedule==='function'){try{window.grandioAutoFirebaseSchedule()}catch(_){}}return true}catch(e){storageReady=false;setStorageStatus();toast('تعذر الحفظ المحلي؛ قد تكون مساحة المتصفح ممتلئة. صدّر نسخة احتياطية ولا تغلق الصفحة قبل معالجة المشكلة.');return false}}
 function transact(mutator,options={}){if(tabConflict){toast('لم يتم الحفظ لأن النظام مفتوح في تبويب آخر. أغلق التبويب الآخر ثم حدّث الصفحة.');return false}const before=safeClone(db);try{durableSafetyPut(JSON.stringify({...before,format:BACKUP_FORMAT,schemaVersion:9}),options.safetyReason||'قبل حفظ حساس')}catch(_){}const allowExpenseEdit=options.allowExpenseEdit===true,forceLocationDelete=options.forceLocationDelete===true,approvedSources=(forceLocationDelete?[]:(before.closings||[]).filter(x=>x&&x.approvedAt).map(x=>({id:x.id,branchId:x.branchId,cafeId:x.cafeId||'',date:x.date,signature:closeSourceSignature(x.branchId,x.cafeId||'',x.date,before)}))),approvedMonths=(forceLocationDelete?[]:(before.monthlyClosings||[]).filter(x=>x&&x.approvedAt).map(x=>({id:String(x.id),branchId:x.branchId,cafeId:x.cafeId||'',month:x.month,signature:monthlyCloseSourceSignature(x.branchId,x.cafeId||'',x.month,before),recordSignature:JSON.stringify(x)})));try{mutator();for(const locked of approvedSources){const current=(db.closings||[]).find(x=>String(x.id)===String(locked.id));if(!current){db=before;toast('لم يُحفظ التغيير: لا يمكن حذف إقفال معتمد. أعد فتحه أولًا مع ذكر السبب.');return false}if(!current.approvedAt)continue;if(!allowExpenseEdit&&closeSourceSignature(locked.branchId,locked.cafeId,locked.date,db)!==locked.signature){db=before;toast('لم يُحفظ التغيير: توجد إيرادات أو مصروفات مرتبطة بإقفال معتمد. أعد فتح الإقفال أولًا مع ذكر السبب.');return false}}for(const locked of approvedMonths){const current=(db.monthlyClosings||[]).find(x=>String(x.id)===locked.id);if(!current){db=before;toast('لم يُحفظ التغيير: لا يمكن حذف إقفال شهري معتمد. أعد فتح الشهر أولًا مع ذكر السبب.');return false}if(!current.approvedAt){const reason=String(current.previousApproval?.reason||'').trim(),explicitReopen=String(options.reopenMonthlyId||'')===locked.id&&reason&&current.reopenedAt;if(!explicitReopen){db=before;toast('لم يُحفظ التغيير: لا يمكن إزالة اعتماد الشهر دون إعادة فتح موثقة.');return false}continue}if(JSON.stringify(current)!==locked.recordSignature){db=before;toast('لم يُحفظ التغيير: سجل الاعتماد الشهري مقفل. أعد فتح الشهر أولًا مع ذكر السبب.');return false}if(!allowExpenseEdit&&monthlyCloseSourceSignature(locked.branchId,locked.cafeId,locked.month,db)!==locked.signature){db=before;toast('لم يُحفظ التغيير: توجد حركات ضمن شهر معتمد. أعد فتح الشهر أولًا مع ذكر السبب.');return false}}if(!persist()){db=before;return false}return true}catch(e){db=before;console.error(e);toast('لم يتم حفظ التغيير: '+(e.message||'خطأ غير متوقع'));return false}}
 	function saveTimeLabel(){if(!lastSavedAt)return'لم يتم الحفظ بعد';const d=new Date(lastSavedAt);return Number.isFinite(d.getTime())?new Intl.DateTimeFormat('ar-SA',{dateStyle:'medium',timeStyle:'short'}).format(d):lastSavedAt}
 	function setStorageStatus(bytes){const el=$('storageStatus');if(!el)return;el.classList.toggle('error',!storageReady);el.querySelector('span').textContent=storageReady?(lastSavedAt?'آخر حفظ ناجح: '+saveTimeLabel():'تخزين محلي جاهز'):'فشل الحفظ المحلي';const size=Number.isFinite(bytes)?` · حجم البيانات ${(bytes/1048576).toFixed(2)} ميجابايت` : '';el.title=storageReady?('آخر حفظ ناجح: '+saveTimeLabel()+size):'تعذر حفظ البيانات محليًا'}
@@ -6886,3 +6886,114 @@ if(!document.getElementById('grandio-payslip-name-picker-style')){const s=docume
  };
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();</script>
+<script id="grandio-reservation-firebase-sync-v19">
+(()=>{
+ 'use strict';
+ const OFFICIAL_UID='9SAFAWILohR5WZirTGOyjJ6k56J3';
+ const RECEPTION_UID='rpaiwT6UZnaC0AepZrivPLKFOw03';
+ const ROOT='grandio/reservationSync/v1';
+ const SPEC=[
+  {key:'branches',project:x=>({id:String(x.id),name:String(x.name||''),totalRooms:Number(x.totalRooms||0),city:String(x.city||''),address:String(x.address||''),active:x.active!==false})},
+  {key:'hotelReservations'},
+  {key:'hotelReservationPayments'},
+  {key:'hotelReservationInvoices'},
+  {key:'hotelReservationAudit'},
+  {key:'hotelRoomTypes'}
+ ];
+ const $=id=>document.getElementById(id), clone=x=>JSON.parse(JSON.stringify(x||{}));
+ function canonical(x){if(Array.isArray(x))return '['+x.map(canonical).join(',')+']';if(x&&typeof x==='object')return '{'+Object.keys(x).sort().map(k=>JSON.stringify(k)+':'+canonical(x[k])).join(',')+'}';return JSON.stringify(x)}
+ let started=false,authUid='',rootRef=null,remoteData=null,baselineLocal=null,pushBusy=false,pushPending=false,ready=false,lastSignature='',statusText='',statusKind='';
+ function setStatus(text,kind='info'){
+  statusText=text;statusKind=kind;
+  let box=$('grandioReservationSyncBanner');
+  if(!box){const view=$('hotelReservations');if(!view)return;box=document.createElement('section');box.id='grandioReservationSyncBanner';box.className='res-sync-banner';box.innerHTML='<div><strong>ربط حجوزات الاستقبال</strong><div id="grandioReservationSyncStatus" role="status"></div><small id="grandioReservationSyncUid" dir="ltr"></small></div><button id="grandioReservationSyncInit" class="btn gold" type="button" hidden>تهيئة الربط من الجهاز الرسمي</button>';const hero=view.querySelector('.hero');if(hero)hero.insertAdjacentElement('afterend',box);else view.prepend(box);$('grandioReservationSyncInit')?.addEventListener('click',initializeFromOfficialDevice)}
+  const st=$('grandioReservationSyncStatus');if(st)st.textContent=text;
+  const uid=$('grandioReservationSyncUid');if(uid)uid.textContent=authUid?'UID: '+authUid:'';
+  if(box)box.dataset.state=kind;
+  const btn=$('grandioReservationSyncInit');if(btn)btn.hidden=!(authUid===OFFICIAL_UID&&kind==='needs-init');
+ }
+ function ensureUi(){if(statusText)setStatus(statusText,statusKind);}
+ function localCollections(){const out={};for(const spec of SPEC){const rows=Array.isArray(db?.[spec.key])?db[spec.key]:[];out[spec.key]={};for(const item of rows){if(!item||item.id==null)continue;const projected=spec.project?spec.project(item):clone(item);out[spec.key][String(item.id)]=projected}}return out}
+ function localSignature(){try{return canonical(localCollections())}catch(_){return ''}}
+ function keyOf(id){return Array.from(new TextEncoder().encode(String(id))).map(x=>x.toString(16).padStart(2,'0')).join('')||'_'}
+ function remoteShape(local){const out={};for(const spec of SPEC){out[spec.key]={};for(const [id,record] of Object.entries(local?.[spec.key]||{}))out[spec.key][keyOf(id)]=record}return out}
+ function stamp(x){for(const k of ['updatedAt','createdAt','paidAt','at','deletedAt']){const n=Date.parse(x?.[k]||'');if(Number.isFinite(n))return n}return 0}
+ function same(a,b){return canonical(a)===canonical(b)}
+ function recordFrom(spec,raw){if(!raw||typeof raw!=='object')return null;const x=clone(raw);if(x.id==null)return null;return spec.project?spec.project(x):x}
+ function applyRemote(data){
+  const incoming=data&&typeof data==='object'?data:{};const prev=remoteData||{};let local=localCollections(),changed=false,localNewer=[];
+  for(const spec of SPEC){
+   const key=spec.key,cloud=incoming[key]&&typeof incoming[key]==='object'?incoming[key]:{},oldCloud=prev[key]&&typeof prev[key]==='object'?prev[key]:{},curr={...(local[key]||{})};
+   for(const [encoded,raw] of Object.entries(cloud)){
+    const rec=recordFrom(spec,raw);if(!rec)continue;const id=String(rec.id),old=curr[id];
+    if(!old){curr[id]=rec;changed=true;continue}
+    if(key==='branches'){
+     const merged={...old,...rec};if(!same(old,merged)){curr[id]=merged;changed=true}continue
+    }
+    if(stamp(old)>stamp(rec)){localNewer.push({key,id,record:old});continue}
+    if(!same(old,rec)){curr[id]=rec;changed=true}
+   }
+   for(const [encoded,rawOld] of Object.entries(oldCloud)){
+    if(Object.prototype.hasOwnProperty.call(cloud,encoded))continue;
+    const oldRec=recordFrom(spec,rawOld);if(!oldRec)continue;const id=String(oldRec.id),localRec=curr[id];
+    if(!localRec)continue;
+    if(same(localRec,oldRec)){delete curr[id];changed=true}
+    else localNewer.push({key,id,record:localRec});
+   }
+   local[key]=curr;
+  }
+  if(changed){for(const spec of SPEC)db[spec.key]=Object.values(local[spec.key]||{});try{persist()}catch(e){console.warn('تعذر حفظ الحجوزات المستلمة محليًا',e)}}
+  remoteData=clone(incoming);baselineLocal=localCollections();ready=true;
+  if(localNewer.length)for(const entry of localNewer)writeOne(entry.key,entry.id,entry.record).catch(e=>console.warn('تعذر دفع تعديل حجوزات محلي متزامن',e));
+  setStatus('متصل — الحجوزات والفنادق الأساسية متزامنة مع الجهاز الرسمي.','ok');
+ }
+ async function writeOne(collection,id,record){if(!rootRef||!ready)return;const value=record==null?null:record;await rootRef.child('data').child(collection).child(keyOf(id)).set(value)}
+ async function pushDiff(){
+  if(!ready||!rootRef||pushBusy)return;
+  const current=localCollections();if(!baselineLocal){baselineLocal=clone(current);return}
+  const ops=[];
+  for(const spec of SPEC){const k=spec.key,now=current[k]||{},was=baselineLocal[k]||{};
+   for(const [id,record] of Object.entries(now))if(!Object.prototype.hasOwnProperty.call(was,id)||!same(record,was[id]))ops.push({k,id,record});
+   for(const id of Object.keys(was))if(!Object.prototype.hasOwnProperty.call(now,id))ops.push({k,id,record:null});
+  }
+  if(!ops.length)return;
+  pushBusy=true;const sent=clone(current);
+  try{for(const op of ops)await writeOne(op.k,op.id,op.record);baselineLocal=sent;setStatus('تم حفظ التغييرات محليًا وإرسالها إلى الجهاز الآخر.','ok')}
+  catch(e){setStatus('تعذرت مزامنة الحجوزات: '+(e?.message||e)+' — تحقق من قواعد Firebase والاتصال.','error');pushPending=true}
+  finally{pushBusy=false;if(pushPending){pushPending=false;setTimeout(pushDiff,800)}}
+ }
+ async function initializeFromOfficialDevice(){
+  if(authUid!==OFFICIAL_UID||!rootRef){setStatus('التهيئة متاحة من الجهاز الرسمي المصرح به فقط.','error');return}
+  if(!confirm('قبل التهيئة، نزّل نسخة احتياطية من الجهاز الرسمي. سيتم نسخ الفنادق (الاسم والسعة) والحجوزات والدفعات والفواتير وسجلها إلى مسار مستقل في Firebase. لن تتغير النسخة الاحتياطية الكاملة. هل تريد المتابعة؟'))return;
+  const btn=$('grandioReservationSyncInit');if(btn)btn.disabled=true;setStatus('جارٍ رفع البيانات الحالية من الجهاز الرسمي…','busy');
+  try{
+   const payload=localCollections(),cloudPayload=remoteShape(payload);
+   await rootRef.child('data').set(cloudPayload);
+   await rootRef.child('meta').set({initialized:true,initializedAt:new Date().toISOString(),initializedBy:OFFICIAL_UID,schemaVersion:1});
+   remoteData=clone(cloudPayload);baselineLocal=clone(payload);ready=true;
+   setStatus('اكتملت التهيئة الأولية. أصبحت الحجوزات جاهزة للمزامنة مع جهاز الاستقبال.','ok');
+  }catch(e){setStatus('فشلت التهيئة: '+(e?.message||e)+' — لم تُحذف بيانات الجهاز. تحقق من قواعد Firebase.','error')}
+  finally{if(btn)btn.disabled=false}
+ }
+ async function start(){
+  if(started||!authCurrent||!appStarted)return;
+  started=true;ensureUi();setStatus('جارٍ التحقق من هوية Firebase…','busy');
+  try{
+   const fb=window.firebase;if(!fb||!fb.apps?.length||!fb.database||!fb.auth)throw new Error('Firebase غير مهيأ أو لم يتم تحميل Realtime Database/Auth.');
+   const app=fb.app(),auth=fb.auth(app);if(!auth.currentUser)await auth.signInAnonymously();authUid=String(auth.currentUser?.uid||'');ensureUi();
+   if(authUid!==OFFICIAL_UID&&authUid!==RECEPTION_UID){setStatus('هذا UID غير مصرح له بمزامنة الحجوزات. افتح نسخة التطبيق على الرابط/المتصفح الذي أُخذ منه UID أو أرسل UID الجديد للمراجعة.','error');return}
+   rootRef=fb.database(app).ref(ROOT);
+   rootRef.on('value',snap=>{
+    const whole=snap.val()||{},meta=whole.meta||{};
+    if(meta.initialized!==true){ready=false;setStatus(authUid===OFFICIAL_UID?'لا توجد تهيئة بعد. نزّل نسخة احتياطية ثم ابدأ التهيئة من هذا الجهاز الرسمي.':'بانتظار التهيئة الأولية من الجهاز الرسمي؛ لن يرفع هذا الجهاز بياناته قبل اكتمالها.',authUid===OFFICIAL_UID?'needs-init':'wait');return}
+    applyRemote(whole.data||{});
+   },err=>{ready=false;setStatus('رفض Firebase قراءة مسار الحجوزات: '+(err?.message||err)+' — أضف قواعد المسار المنفصل ثم أعد تحميل الصفحة.','error')});
+  }catch(e){started=false;setStatus('تعذر تشغيل المزامنة: '+(e?.message||e),'error')}
+ }
+ const css=document.createElement('style');css.textContent='.res-sync-banner{margin:12px 0 18px;padding:14px 16px;border:1px solid #d7e2eb;border-radius:13px;background:#f7fafc;display:flex;align-items:center;justify-content:space-between;gap:12px}.res-sync-banner strong{color:#17334d}.res-sync-banner [role=status]{font-size:13px;margin-top:4px;color:#536176}.res-sync-banner[data-state=ok]{background:#effaf5;border-color:#a6dec2}.res-sync-banner[data-state=error]{background:#fff5f4;border-color:#f0b9b5}.res-sync-banner[data-state=busy]{background:#fffbef;border-color:#ead79b}.res-sync-banner small{display:block;color:#748093;margin-top:4px}.res-sync-banner button[hidden]{display:none!important}@media(max-width:640px){.res-sync-banner{align-items:flex-start;flex-direction:column}}';document.head.appendChild(css);
+ const persistOriginal=typeof persist==='function'?persist:null;
+ if(persistOriginal){window.persist=function(...args){const result=persistOriginal.apply(this,args);if(result&&ready){setTimeout(()=>{if(localSignature()!==lastSignature){lastSignature=localSignature();pushDiff()}},500)}return result}}
+ setInterval(()=>{if(!started&&authCurrent&&appStarted)start();if(started&&ready){const sig=localSignature();if(sig!==lastSignature){lastSignature=sig;pushDiff()}}ensureUi()},1200);
+ window.grandioReservationSyncStatus=()=>({uid:authUid,ready,started,status:statusText});
+})();
+</script>
